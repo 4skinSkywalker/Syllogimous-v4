@@ -1,0 +1,145 @@
+/* Compatibility for existing application and ng-bootstrap markup. No framework CSS. */
+:root {
+  --app-gray_0: 0, 0, 0;
+  --app-gray_50: 18, 18, 18;
+  --app-gray_100: 25, 25, 25;
+  --app-gray_200: 45, 45, 45;
+  --app-gray_400: 170, 140, 105;
+  --app-gray_700: 220, 180, 130;
+  --app-gray_800: 235, 200, 150;
+  --app-gray_900: 250, 220, 175;
+  --app-gray_1000: 255, 235, 205;
+  --app-primary_0: 0, 0, 0;
+  --app-primary_200: 125, 70, 3;
+  --app-primary_500: var(--primary-color);
+  --app-primary_600: 255, 170, 60;
+  --app-blue_400: var(--primary-color);
+  --app-indigo_400: var(--contrast-color);
+  --bs-font-sans-serif: 'Share Tech Mono', monospace;
+  --bs-navbar-brand-margin-end: 1rem;
+  --text-glow: rgba(var(--primary-color), .5);
+}
+body { background: rgb(var(--bg-color)); font-family: var(--bs-font-sans-serif); padding: 0; }
+@media (max-width: 768px) {
+  body { min-height: 100svh; min-height: 100dvh; }
+}
+select:not(:disabled),
+input[type="range"]:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+input[type="file"]:not(:disabled),
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="reset"]:not(:disabled),
+input[type="checkbox"]:not(:disabled):not(.pseudo-disabled) + label,
+label:has(input[type="checkbox"]:not(:disabled):not(.pseudo-disabled)),
+label:has(input[type="radio"]:not(:disabled):not(.pseudo-disabled)) {
+  cursor: pointer;
+}
+/* Preserve an outline even when an inset shadow is obscured by a child. */
+:focus-visible { outline: 2px solid rgb(var(--contrast-color)); outline-offset: 3px; }
+.modal:focus-visible { outline: 2px solid rgb(var(--contrast-color)); }
+
+.container-fluid { width: 100%; padding-inline: .75rem; margin-inline: auto; }
+.row { display: flex; flex-wrap: wrap; margin-inline: -.75rem; }
+.row > * { max-width: 100%; padding-inline: .75rem; }
+.col { flex: 1 0 0%; }
+.col-4 { flex: 0 0 auto; width: 33.333333%; }
+.col-6 { flex: 0 0 auto; width: 50%; }
+.col-12 { flex: 0 0 auto; width: 100%; }
+.d-none { display: none !important; }
+.d-block { display: block !important; }
+.d-inline-block { display: inline-block !important; }
+.position-relative { position: relative !important; }
+.position-fixed { position: fixed !important; }
+.top-0 { top: 0 !important; } .bottom-0 { bottom: 0 !important; }
+.start-0 { left: 0 !important; } .end-0 { right: 0 !important; }
+.overflow-hidden { overflow: hidden !important; } .overflow-visible { overflow: visible !important; }
+.w-100 { width: 100% !important; } .h-100 { height: 100% !important; }
+.border { border: 1px solid rgb(var(--primary-color)) !important; }
+.border-0 { border: 0 !important; } .border-top-0 { border-top: 0 !important; }
+.rounded { border-radius: .25rem !important; } .rounded-pill { border-radius: 50rem !important; }
+.shadow-sm { box-shadow: 0 0 10px rgba(var(--primary-color), var(--glow-opacity, .35)) !important; }
+.fw-bold { font-weight: 700 !important; } .text-uppercase { text-transform: uppercase !important; }
+.text-white { color: #fff !important; } .fs-1 { font-size: 2.5rem !important; } .fs-6 { font-size: 1rem !important; }
+.lh-0 { line-height: 0 !important; } .lead { font-size: 1.25rem; }
+.gap-4 { gap: 1.5rem !important; } .gap-5 { gap: 3rem !important; }
+.p-5 { padding: 3rem !important; } .py-4 { padding-block: 1.5rem !important; }
+.my-4 { margin-block: 1.5rem !important; } .mb-4 { margin-bottom: 1.5rem !important; }
+@media (min-width: 768px) {
+  .col-md-3 { flex: 0 0 auto; width: 25%; }
+  .mb-md-3 { margin-bottom: var(--primary-space) !important; }
+  .mx-md-3 { margin-inline: var(--primary-space) !important; }
+  .px-md-3 { padding-inline: var(--primary-space) !important; }
+}
+@media (min-width: 992px) { .justify-content-lg-between { justify-content: space-between !important; } }
+
+.btn-lg { padding: .75rem 1rem; font-size: 1.25rem; }
+.btn-close { color: rgb(var(--primary-color)); background: transparent; border: 0; }
+.bg-success { background-color: #00cccc !important; }
+.bg-secondary { background-color: #303030 !important; color: rgb(var(--primary-color)); }
+.bg-white { background-color: rgb(var(--bg-color)) !important; }
+
+.progress { background-color: transparent; }
+.progress-bar {
+  border-right: 2px solid rgb(var(--primary-color));
+  background-image: linear-gradient(
+    45deg,
+    rgb(var(--primary-color)) 25%,
+    #000 25%,
+    #000 50%,
+    rgb(var(--primary-color)) 50%,
+    rgb(var(--primary-color)) 75%,
+    #000 75%,
+    #000
+  );
+}
+
+/* The app uses sibling labels, while Aeon expects inputs inside labels. */
+.form-control, .form-select { width: 100%; }
+.form-label { margin-bottom: .5rem; }
+.text-muted { color: rgba(var(--primary-color), .8) !important; }
+.form-text { font-size: .875em; color: rgba(var(--primary-color), .8); }
+.invalid-feedback { display: none; color: #ff8080; }
+.is-invalid ~ .invalid-feedback { display: block; }
+.form-floating { position: relative; }
+.form-floating > label { display: block; }
+
+/* ng-bootstrap and Bootstrap JS apply show/active classes rather than Aeon triggers. */
+.modal.show { opacity: 1; pointer-events: auto; z-index: 1055; overflow-y: auto; }
+.modal-dialog { width: min(100%, 500px); margin: auto; }
+.modal-content { position: relative; background: rgb(var(--bg-color)); }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: var(--secondary-space); border-bottom: 2px solid rgb(var(--primary-color)); }
+.modal-backdrop { position: fixed; inset: 0; z-index: 1050; background: #000; opacity: .7; }
+.modal-open { overflow: hidden; }
+.dropdown { position: relative; display: inline-block; overflow: visible; background: transparent; }
+.dropdown-menu { display: none; position: absolute; z-index: 1000; min-width: 10rem; background: rgb(var(--bg-color)); border: 2px solid rgb(var(--primary-color)); }
+.dropdown-menu.show { display: block; }
+.dropdown-item { width: 100%; color: rgb(var(--primary-color)); background: transparent; text-align: left; cursor: pointer; }
+.dropdown-item:hover, .dropdown-item:focus-visible { background: rgba(var(--primary-color), .2); }
+.dropdown-divider { border: 0; border-top: 1px solid rgb(var(--primary-color)); }
+.collapse:not(.show) { display: none; }
+.collapse.show { display: block; }
+.carousel-item.active { clip-path: none; }
+.tab-pane:not(.active) { display: none; }
+.table-responsive { overflow-x: auto; }
+.pagination { display: flex; flex-wrap: wrap; }
+.page-link { display: block; padding: .4rem .7rem; color: rgb(var(--primary-color)); background: rgb(var(--bg-color)); border: 1px solid rgb(var(--primary-color)); }
+.page-item.active .page-link { background: rgb(var(--primary-color)); color: #000; }
+.page-item.disabled .page-link { opacity: .5; pointer-events: none; }
+.toast-container { z-index: 1100; }
+.tooltip { max-width: min(24rem, calc(100vw - 1rem)); }
+.tooltip-inner {
+  padding: .5rem .75rem;
+  color: rgb(var(--primary-color));
+  background: #000;
+  border: 2px solid rgb(var(--primary-color));
+  font-size: .875rem;
+  line-height: 1.4;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
