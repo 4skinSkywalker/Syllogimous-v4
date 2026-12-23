@@ -21,7 +21,11 @@ try {
   ], { cwd: root, stdio: 'inherit' });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(`Angular build failed: ${result.status}`);
-  fs.copyFileSync(path.join(docs, 'index.html'), path.join(docs, '404.html'));
+  // GitHub Pages serves only the root 404.html for missing nested routes.
+  // Redirect legacy routes to their own entry point, which restores the URL.
+  const fallback = `<script>(function(){var p='/Syllogimous-v4/old-ui/';if(location.pathname.startsWith(p)){var u=location.pathname+location.search+location.hash;location.replace(p+'?__old_ui_route='+encodeURIComponent(u));}})();</script>`;
+  const index = fs.readFileSync(path.join(docs, 'index.html'), 'utf8');
+  fs.writeFileSync(path.join(docs, '404.html'), index.replace('</head>', fallback + '</head>'));
 } finally {
   if (hadOldUi && fs.existsSync(backup)) {
     fs.mkdirSync(docs, { recursive: true });
