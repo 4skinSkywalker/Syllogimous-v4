@@ -1335,7 +1335,7 @@ export class GameService {
                 question.conclusion = "";
                 question.notes = [];
                 if (isLinear) {
-                    question.notes.push("Proximity makes the relationship alike.");
+                    question.notes.push("Adjacent pairs are alike in either direction; otherwise, distance and direction must match.");
                 } else {
                     question.notes.push("Proximity and diametrical opposition makes the relationship alike.");
                 }
