@@ -6,6 +6,8 @@ Syllogimous v4 is now available! Try it now at: [Syllogimous v4](https://4skinsk
 
 Use `npm start` to run the app and `npm run build` to build it. These commands and the `prep-deploy` scripts first synchronize Aeon Flexx CSS and JavaScript from its `main` branch; network access is required at build time. The resulting app includes the downloaded files locally. Direct `ng serve` or `ng build` commands bypass the synchronization; run `npm run sync-aeon` first if using them.
 
+The legacy interface in `docs/old-ui` is a production build of commit `4b2a0d63fb4be76757b93f8af1dc7e37330dc457`, with Angular hash routing enabled so its routes can be refreshed on GitHub Pages. It uses `/Syllogimous-v4/old-ui/` as its base href. The `prep-deploy` scripts preserve this directory when rebuilding the current site. Both versions share browser local storage on the same origin.
+
 ## TODO
 - Allow customization of the start of the week.
 - Introduce a setting to adjust the density of directions.
