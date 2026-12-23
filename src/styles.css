@@ -5,6 +5,52 @@
     --negated-color: rgb(255, 107, 107);
 }
 
+/* Shared typography for prose; component lists and navigation keep their own styles. */
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+}
+
+p, blockquote {
+    margin: 0 0 1rem;
+    line-height: 1.5;
+}
+
+p:last-child, blockquote:last-child {
+    margin-bottom: 0;
+}
+
+p a:not(.btn) {
+    display: inline;
+}
+
+ul:not([class]), ol:not([class]) {
+    margin: 0 0 1rem;
+    padding-left: 1.5rem;
+    line-height: 1.5;
+}
+
+ul:not([class]) { list-style: disc; }
+ol:not([class]) { list-style: decimal; }
+
+ul:not([class]) > li, ol:not([class]) > li {
+    margin-bottom: 0.25rem;
+    line-height: 1.5;
+}
+
+blockquote {
+    padding-left: 1rem;
+    border-left: 2px solid rgb(var(--primary-color));
+}
+
+:is(p, ul:not([class]), ol:not([class]), blockquote) + :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: 1.5rem;
+}
+
+:where(h1, h2, h3, h4, h5, h6, p, blockquote, ul:not([class]) > li, ol:not([class]) > li) :is(a, strong, em, b, i, span) {
+    font-size: inherit;
+    line-height: inherit;
+}
+
 .flex-between {
     display: flex;
     justify-content: space-between;

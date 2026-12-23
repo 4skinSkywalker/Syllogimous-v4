@@ -5,8 +5,7 @@ import { EnumScreens } from '../../constants/game.constants';
 
 @Component({
     selector: 'app-tutorial',
-    templateUrl: './tutorial.component.html',
-    styleUrls: ['./tutorial.component.css']
+    templateUrl: './tutorial.component.html'
 })
 export class TutorialComponent {
     EnumScreens = EnumScreens;
