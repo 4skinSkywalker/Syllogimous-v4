@@ -1,16 +1,22 @@
 <div class="timer-choices">
-    <div class="timer-choice">
-        <input type="radio" id="timer-choice-2" name="timer-kind" (click)="setTimer('2')">
-        <label for="timer-choice-2" appTooltip="Timer adapts as you play">Adaptive timer</label>
+    <div class="timer-choice form-check">
+        <label class="form-check-label" for="timer-choice-2" appTooltip="Timer adapts as you play">
+            <input class="form-check-input" type="radio" id="timer-choice-2" name="timer-kind" (click)="setTimer('2')">
+            Adaptive timer
+        </label>
     </div>
 
-    <div class="timer-choice">
-        <input type="radio" id="timer-choice-1" name="timer-kind" (click)="setTimer('1')">
-        <label for="timer-choice-1" appTooltip="Choose your own timers">Custom timer</label>
+    <div class="timer-choice form-check">
+        <label class="form-check-label" for="timer-choice-1" appTooltip="Choose your own timers">
+            <input class="form-check-input" type="radio" id="timer-choice-1" name="timer-kind" (click)="setTimer('1')">
+            Custom timer
+        </label>
     </div>
 
-    <div class="timer-choice">
-        <input type="radio" id="timer-choice-0" name="timer-kind" (click)="setTimer('0')">
-        <label for="timer-choice-0" appTooltip="No timer at all">Timer disabled</label>
+    <div class="timer-choice form-check">
+        <label class="form-check-label" for="timer-choice-0" appTooltip="No timer at all">
+            <input class="form-check-input" type="radio" id="timer-choice-0" name="timer-kind" (click)="setTimer('0')">
+            Timer disabled
+        </label>
     </div>
 </div>

@@ -19,9 +19,8 @@
     <div body class="battlefield" [ngStyle]="{ width: (gameMode === '1' || gameMode === '2') ? '100%' : 'auto' }">
         <div class="timerbar-wrap">
             <div *ngIf="timerType !== '0'" class="progress timerbar" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="timerProgress">
-                <div class="progress-bar bg-success" [style.width.%]="timerProgress">
-                <span class="me-2">{{gameTimerService.remainingSeconds}} s</span>
-            </div>
+                <div class="progress-bar" [style.width.%]="timerProgress"></div>
+                <span class="timerbar-label">{{gameTimerService.remainingSeconds}} s</span>
             </div>
         </div>
 

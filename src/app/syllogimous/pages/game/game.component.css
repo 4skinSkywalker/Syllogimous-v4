@@ -1,5 +1,8 @@
-.timerbar .progress-bar {
+.timerbar-label {
+    position: absolute;
+    inset: 0 0.5rem 0 0;
     text-align: right;
+    color: inherit;
 }
 
 .battlefield {

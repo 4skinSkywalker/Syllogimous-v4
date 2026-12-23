@@ -3,16 +3,7 @@
         <ng-container>
             <div class="progress progressbar goal-progress">
                 <div
-                    class="progress-bar progress-1"
-                    [class.progress-2]="dailyProgressPercentage > 10"
-                    [class.progress-3]="dailyProgressPercentage > 20"
-                    [class.progress-4]="dailyProgressPercentage > 30"
-                    [class.progress-5]="dailyProgressPercentage > 40"
-                    [class.progress-6]="dailyProgressPercentage > 50"
-                    [class.progress-7]="dailyProgressPercentage > 60"
-                    [class.progress-8]="dailyProgressPercentage > 70"
-                    [class.progress-9]="dailyProgressPercentage > 80"
-                    [class.progress-10]="dailyProgressPercentage > 90"
+                    class="progress-bar"
                     [style.width]="dailyProgressPercentage + '%'"
                 >
                 </div>
@@ -23,16 +14,7 @@
         <ng-container *ngIf="!feedbackPage">
             <div class="progress progressbar goal-progress">
                 <div
-                    class="progress-bar progress-1"
-                    [class.progress-2]="weeklyProgressPercentage > 10"
-                    [class.progress-3]="weeklyProgressPercentage > 20"
-                    [class.progress-4]="weeklyProgressPercentage > 30"
-                    [class.progress-5]="weeklyProgressPercentage > 40"
-                    [class.progress-6]="weeklyProgressPercentage > 50"
-                    [class.progress-7]="weeklyProgressPercentage > 60"
-                    [class.progress-8]="weeklyProgressPercentage > 70"
-                    [class.progress-9]="weeklyProgressPercentage > 80"
-                    [class.progress-10]="weeklyProgressPercentage > 90"
+                    class="progress-bar"
                     [style.width]="weeklyProgressPercentage + '%'"
                 >
                 </div>
@@ -44,6 +26,7 @@
             <div class="progress progressbar partials">
                 <div
                     class="progress-bar text-center"
+                    [style.left.%]="0"
                     [style.width]="trainingUnitPercentage.percentageRight + '%'"
                     appTooltip="This section represents the percentage of questions you have answered correctly for this question type over the last 10 questions of the same type."
                     tooltipContainer="body"
@@ -55,6 +38,7 @@
     
                 <div
                     class="progress-bar text-center"
+                    [style.left.%]="trainingUnitPercentage.percentageRight"
                     [style.width]="trainingUnitPercentage.percentageTimeout + '%'"
                     appTooltip="This section shows the percentage of questions that timed out before you could answer for this question type over the last 10 questions of the same type."
                     tooltipContainer="body"
@@ -65,7 +49,8 @@
                 </div>
     
                 <div
-                    class="progress-bar text-center position-relative overflow-visible"
+                    class="progress-bar text-center overflow-visible"
+                    [style.left.%]="trainingUnitPercentage.percentageRight + trainingUnitPercentage.percentageTimeout"
                     [style.width]="trainingUnitPercentage.percentageWrong + '%'"
                     appTooltip="This section indicates the percentage of questions you answered incorrectly for this question type over the last 10 questions of the same type."
                     tooltipContainer="body"

@@ -37,7 +37,7 @@
               "src/styles.css",
               "src/assets/css/aeon-compat.css"
             ],
-            "scripts": []
+            "scripts": ["src/assets/js/aeon-flexx.js"]
           },
           "configurations": {
             "production": {

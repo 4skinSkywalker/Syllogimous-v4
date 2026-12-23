@@ -23,19 +23,19 @@
 </ul>
 
 <div>
-    <ul class="nav nav-tabs" role="tablist" aria-label="Time by premises" (keydown)="onTabKeydown($event)">
-        <li class="nav-item" role="presentation" *ngFor="let ps of premises">
-            <button type="button" class="nav-link" role="tab" [class.active]="activeTab === ps"
+    <ul class="nav" role="tablist" aria-label="Time by premises" (keydown)="onTabKeydown($event)">
+        <li class="nav-item" role="presentation" *ngFor="let ps of premises" [class.active]="activeTab === ps">
+            <button type="button" class="nav-link" role="tab"
                 [attr.id]="'time-tab-' + ps" [attr.aria-controls]="'time-panel-' + ps"
                 [attr.aria-selected]="activeTab === ps" [attr.tabindex]="activeTab === ps ? 0 : -1"
                 (click)="activeTab = ps">{{ ps }} Ps</button>
         </li>
     </ul>
-    <div class="tab-content shadow-sm overflow-hidden border border-top-0">
+    <div class="mt-2">
         <div *ngFor="let ps of premises" class="tab-pane" [class.active]="activeTab === ps"
             [hidden]="activeTab !== ps" role="tabpanel" tabindex="0"
             [attr.id]="'time-panel-' + ps" [attr.aria-labelledby]="'time-tab-' + ps">
-                    <ul class="list-group list-group-flush">
+                    <ul class="list-group">
                         <li class="list-group-item flex-between">
                             <b>Average Time per Answer</b>
                             <div>{{

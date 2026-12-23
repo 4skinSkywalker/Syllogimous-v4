@@ -110,10 +110,6 @@ export class CardDropdownComponent {
         if (this.isOpen) { this.positionMenu(); }
     }
 
-    ngAfterViewInit() {
-        this.toggleDarkmode(true);
-    }
-
     async resetGame(content: any) {
         if (await firstValueFrom(this.modalService.open(content, "Confirm reset").closed) !== true) { return; }
 
@@ -122,21 +118,6 @@ export class CardDropdownComponent {
         }
 
         location.reload();
-    }
-
-    toggleDarkmode(initial = false) {
-        if (!initial) {
-            localStorage.setItem("darkmode", JSON.stringify(!this.getDarkmode()));
-        }
-        if (this.getDarkmode()) {
-            document.querySelector("html")?.setAttribute("darkmode", "");
-        } else {
-            document.querySelector("html")?.removeAttribute("darkmode");
-        }
-    }
-
-    getDarkmode() {
-        return JSON.parse(localStorage.getItem("darkmode") || "false");
     }
 
     isSafari() {

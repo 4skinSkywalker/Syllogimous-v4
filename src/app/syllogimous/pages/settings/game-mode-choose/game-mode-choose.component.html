@@ -1,19 +1,25 @@
 <div class="mb-2 text-muted">Game mode</div>
 
 <div class="game-mode-choices">
-    <div class="game-mode-choice">
-        <input type="radio" id="mode-choice-0" name="mode-kind" (click)="setMode('0')">
-        <label for="mode-choice-0" appTooltip="View all premises on the screen simultaneously">All premises</label>
+    <div class="game-mode-choice form-check">
+        <label class="form-check-label" for="mode-choice-0" appTooltip="View all premises on the screen simultaneously">
+            <input class="form-check-input" type="radio" id="mode-choice-0" name="mode-kind" (click)="setMode('0')">
+            All premises
+        </label>
     </div>
 
-    <div class="game-mode-choice">
-        <input type="radio" id="mode-choice-1" name="mode-kind" (click)="setMode('1')">
-        <label for="mode-choice-1" appTooltip="View one premise at a time in a carousel format">Carousel</label>
+    <div class="game-mode-choice form-check">
+        <label class="form-check-label" for="mode-choice-1" appTooltip="View one premise at a time in a carousel format">
+            <input class="form-check-input" type="radio" id="mode-choice-1" name="mode-kind" (click)="setMode('1')">
+            Carousel
+        </label>
     </div>
 
-    <div class="game-mode-choice">
-        <input type="radio" id="mode-choice-2" name="mode-kind" (click)="setMode('2')">
-        <label for="mode-choice-2" appTooltip="View one premise at a time in a carousel format without going back">Carousel (no back)</label>
+    <div class="game-mode-choice form-check">
+        <label class="form-check-label" for="mode-choice-2" appTooltip="View one premise at a time in a carousel format without going back">
+            <input class="form-check-input" type="radio" id="mode-choice-2" name="mode-kind" (click)="setMode('2')">
+            Carousel (no back)
+        </label>
     </div>
 </div>
 

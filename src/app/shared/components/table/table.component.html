@@ -57,15 +57,18 @@
 	
 				<th *ngIf="selectable" style="width: 60px">
 					<div class="form-check">
+						<label class="form-check-label">
 						<input
 							class="form-check-input"
 							type="checkbox"
+							aria-label="Select all rows on this page"
 							(change)="
 								$any($event.currentTarget).checked
 									? onEveryRowSelect()
 									: onEveryRowDeselect()
 							"
 						>
+						</label>
 					</div>
 				</th>
 
@@ -84,9 +87,11 @@
 			
 						<td *ngIf="selectable">
 							<div class="form-check">
+								<label class="form-check-label">
 								<input
 									class="form-check-input"
 									type="checkbox"
+									[attr.aria-label]="'Select row ' + (i + 1)"
 									[(ngModel)]="item._selected"
 									(change)="
 										$any($event.currentTarget).checked
@@ -94,6 +99,7 @@
 											: onRowDeselect(item)
 									"
 								>
+								</label>
 							</div>
 						</td>
 	

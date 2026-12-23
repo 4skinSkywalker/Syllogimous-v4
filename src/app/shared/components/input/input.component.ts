@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Optional, Output, Self, SimpleChanges } from '@angular/core';
+import { Component, DoCheck, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Optional, Output, Self, SimpleChanges, ViewChild } from '@angular/core';
 import { ControlContainer, FormControl, FormGroupDirective, NgControl } from '@angular/forms';
 import { isEqual } from 'lodash';
 import { BehaviorSubject, debounceTime, filter, map, merge, Observable, OperatorFunction, Subject, takeUntil, tap } from 'rxjs';
@@ -25,7 +25,7 @@ export interface TypeaheadSelectItemEvent {
         useExisting: FormGroupDirective
     }]
 })
-export class InputComponent implements OnInit, OnDestroy {
+export class InputComponent implements OnInit, OnDestroy, DoCheck {
 
     destroy$ = new Subject<void>();
 
@@ -68,6 +68,22 @@ export class InputComponent implements OnInit, OnDestroy {
     @Input("helper") helper!: string;
     @Input("mask") mask?: Array<string | RegExp>;
     @Input("ngControl") ngControl!: FormControl;
+
+    @ViewChild('rangeInput') rangeInput?: ElementRef<HTMLInputElement>;
+    lastRangeValue?: string;
+
+    ngDoCheck() {
+        const range = this.rangeInput?.nativeElement;
+        if (!range) {
+            this.lastRangeValue = undefined;
+        } else if (range.value !== this.lastRangeValue) {
+            this.lastRangeValue = range.value;
+            if (typeof window !== 'undefined') {
+                (window as Window & { AeonFlexx?: { updateFormRange(range: HTMLInputElement): void } })
+                    .AeonFlexx?.updateFormRange(range);
+            }
+        }
+    }
 
     // Autocomplete and tagger properties
     @Input("deduped") deduped = true;

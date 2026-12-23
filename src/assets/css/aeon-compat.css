@@ -20,6 +20,19 @@
   --text-glow: rgba(var(--primary-color), .5);
 }
 body { background: rgb(var(--bg-color)); font-family: var(--bs-font-sans-serif); padding: 0; }
+select:not(:disabled),
+input[type="range"]:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+input[type="file"]:not(:disabled),
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="reset"]:not(:disabled),
+input[type="checkbox"]:not(:disabled):not(.pseudo-disabled) + label,
+label:has(input[type="checkbox"]:not(:disabled):not(.pseudo-disabled)),
+label:has(input[type="radio"]:not(:disabled):not(.pseudo-disabled)) {
+  cursor: pointer;
+}
 /* Preserve an outline even when an inset shadow is obscured by a child. */
 :focus-visible { outline: 2px solid rgb(var(--contrast-color)); outline-offset: 3px; }
 .modal:focus-visible { outline: 2px solid rgb(var(--contrast-color)); }
@@ -65,9 +78,6 @@ body { background: rgb(var(--bg-color)); font-family: var(--bs-font-sans-serif);
 .bg-white { background-color: rgb(var(--bg-color)) !important; }
 
 /* The app uses sibling labels, while Aeon expects inputs inside labels. */
-.form-check { display: flex; align-items: center; gap: .5rem; }
-.form-check .form-check-input { position: static; opacity: 1; width: 1.2em; height: 1.2em; margin: 0; accent-color: rgb(var(--primary-color)); }
-.form-check-label::before { display: none; }
 .form-control, .form-select { width: 100%; }
 .form-label { margin-bottom: .5rem; }
 .form-text { font-size: .875em; color: rgba(var(--primary-color), .8); }
@@ -75,7 +85,6 @@ body { background: rgb(var(--bg-color)); font-family: var(--bs-font-sans-serif);
 .is-invalid ~ .invalid-feedback { display: block; }
 .form-floating { position: relative; }
 .form-floating > label { display: block; }
-.form-range { width: 100%; accent-color: rgb(var(--primary-color)); }
 
 /* ng-bootstrap and Bootstrap JS apply show/active classes rather than Aeon triggers. */
 .modal.show { opacity: 1; pointer-events: auto; z-index: 1055; overflow-y: auto; }
@@ -94,8 +103,6 @@ body { background: rgb(var(--bg-color)); font-family: var(--bs-font-sans-serif);
 .collapse.show { display: block; }
 .carousel-item.active { clip-path: none; }
 .tab-pane:not(.active) { display: none; }
-.nav-tabs .nav-link.active { color: rgb(var(--primary-color)); border-color: rgb(var(--primary-color)); }
-.nav-item:hover .nav-link { color: rgb(var(--bg-color)); }
 .table-responsive { overflow-x: auto; }
 .pagination { display: flex; flex-wrap: wrap; }
 .page-link { display: block; padding: .4rem .7rem; color: rgb(var(--primary-color)); background: rgb(var(--bg-color)); border: 1px solid rgb(var(--primary-color)); }
@@ -113,6 +120,7 @@ body { background: rgb(var(--bg-color)); font-family: var(--bs-font-sans-serif);
   font-size: .875rem;
   line-height: 1.4;
   max-width: 100%;
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 @media (prefers-reduced-motion: reduce) {

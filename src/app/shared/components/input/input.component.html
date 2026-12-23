@@ -638,6 +638,7 @@
 <ng-container [ngSwitch]="type">
     <ng-container *ngSwitchCase="'checkbox'">
         <div class="form-check">
+            <label class="form-check-label" [for]="disabled ? 'nowhere' : _name">
             <input
                 [class.pseudo-disabled]="disabled"
                 [tabindex]="disabled ? -1 : 0"
@@ -646,11 +647,6 @@
                 class="form-check-input"
                 type="checkbox"
                 [id]="_name"
-            >
-            <label
-                *ngIf="label"
-                class="form-check-label"
-                [for]="disabled ? 'nowhere' : _name"
             >
               {{ label }}
             </label>
@@ -661,18 +657,16 @@
     <ng-container *ngSwitchCase="'radio'">
         <div>
             <div *ngFor="let opt of options" class="form-check">
+                <label class="form-check-label" [for]="disabled ? 'nowhere' : opt._id">
                 <input
                     [class.pseudo-disabled]="disabled"
                     [tabindex]="disabled ? -1 : 0"
+                    [disabled]="disabled"
                     class="form-check-input"
                     [value]="opt.value"
                     type="radio"
                     [name]="name"
                     [id]="opt._id"
-                >
-                <label
-                    class="form-check-label"
-                    [for]="disabled ? 'nowhere' : opt._id"
                 >
                   {{ opt.text }}
                 </label>
@@ -690,6 +684,8 @@
                 [formControl]="ngControl"
                 type="range"
                 class="form-range"
+                #rangeInput
+                (input)="lastRangeValue = rangeInput.value"
                 [id]="_name"
                 [name]="name"
                 [step]="step"

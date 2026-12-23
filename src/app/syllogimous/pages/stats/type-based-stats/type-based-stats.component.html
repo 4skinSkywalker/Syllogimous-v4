@@ -23,19 +23,19 @@
         </ul>
     
         <div>
-            <ul class="nav nav-tabs" role="tablist" [attr.aria-label]="type + ' premises'" (keydown)="onTabKeydown($event)">
-                <li class="nav-item" role="presentation" *ngFor="let ps of premises">
-                    <button type="button" class="nav-link" role="tab" [class.active]="(activeTabs[type] || '2') === ps"
+            <ul class="nav" role="tablist" [attr.aria-label]="type + ' premises'" (keydown)="onTabKeydown($event)">
+                <li class="nav-item" role="presentation" *ngFor="let ps of premises" [class.active]="(activeTabs[type] || '2') === ps">
+                    <button type="button" class="nav-link" role="tab"
                         [attr.id]="'type-tab-' + typeIndex + '-' + ps" [attr.aria-controls]="'type-panel-' + typeIndex + '-' + ps"
                         [attr.aria-selected]="(activeTabs[type] || '2') === ps" [attr.tabindex]="(activeTabs[type] || '2') === ps ? 0 : -1"
                         (click)="activeTabs[type] = ps">{{ps}} Ps</button>
                 </li>
             </ul>
-            <div class="tab-content shadow-sm overflow-hidden border border-top-0">
+            <div class="mt-2">
                 <div *ngFor="let ps of premises" class="tab-pane" [class.active]="(activeTabs[type] || '2') === ps"
                     [hidden]="(activeTabs[type] || '2') !== ps" role="tabpanel" tabindex="0"
                     [attr.id]="'type-panel-' + typeIndex + '-' + ps" [attr.aria-labelledby]="'type-tab-' + typeIndex + '-' + ps">
-                            <ul class="list-group list-group-flush">
+                            <ul class="list-group">
                                 <li class="list-group-item flex-between">
                                     <b>Average Time per Answer</b>
                                     <div>{{
