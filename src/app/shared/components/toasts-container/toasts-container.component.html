@@ -2,14 +2,13 @@
     <ng-container *ngFor="let toast of toasts; trackBy: trackById">
         <div
             *ngIf="toast.position === position"
-            class="toast show"
-            style="font-size: 1.15rem; width: 500px; max-width: 100%;"
-            [ngClass]="toast.classname"
-            role="status"
-            aria-live="polite"
+            class="alert toast-alert"
+            [ngClass]="toast.classname || 'alert-secondary'"
+            [attr.role]="toast.classname === 'alert-primary' ? 'alert' : 'status'"
+            [attr.aria-live]="toast.classname === 'alert-primary' ? 'assertive' : 'polite'"
             aria-atomic="true"
         >
-            <div class="toast-body d-flex align-items-start">
+            <div class="toast-content">
         
                 <div style="flex: 1 0 0;">
         
@@ -20,7 +19,7 @@
                     <ng-template #text>{{ toast.textOrTpl }}</ng-template>
                 </div>
         
-                <button type="button" class="btn-close" aria-label="Close" (click)="deleteToast(toast)"></button>
+                <button type="button" class="toast-close" aria-label="Close notification" (click)="deleteToast(toast)">×</button>
             </div>
         </div>
     </ng-container>

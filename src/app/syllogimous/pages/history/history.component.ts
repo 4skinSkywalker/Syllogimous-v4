@@ -41,7 +41,7 @@ export class HistoryComponent {
         el.focus();
         el.select();
         document.execCommand("copy");
-        this.toaster.show("Question raw JSON data copied into your clipboard!", { classname: "bg-success text-light" });
+        this.toaster.show("Question raw JSON data copied into your clipboard!");
         document.body.removeChild(el);
     }
 }

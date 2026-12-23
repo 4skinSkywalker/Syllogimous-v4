@@ -74,13 +74,13 @@ export class ImageUploaderPreviewComponent {
         if (!extCheck) {
             const message = "The file provided is not supported.";
             console.error(message);
-            this.toaster.show(message, { classname: "bg-danger text-light"});
+            this.toaster.show(message, { classname: "alert-primary" });
             this.reset();
         }
         else if (fileDetails.size > this.maxSize) {
             const message = `The image provided exceeds ${formatBytes(this.maxSize)}.`;
             console.error(message);
-            this.toaster.show(message, { classname: "bg-danger text-light"});
+            this.toaster.show(message, { classname: "alert-primary" });
             this.reset();
         }
         else {

@@ -2,3 +2,30 @@
     position: relative;
     z-index: 9999;
 }
+
+.toast-alert {
+    width: 500px;
+    max-width: calc(100vw - 2rem);
+    background-color: rgb(var(--bg-color));
+}
+
+.toast-alert.alert-primary {
+    background-color: rgb(var(--primary-color));
+}
+
+.toast-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.toast-close {
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}

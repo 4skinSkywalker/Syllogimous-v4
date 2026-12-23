@@ -1,5 +1,5 @@
 <app-card>
-    <div body>
+    <div body class="feedback-content">
         <app-progress-and-performance
             [feedbackPage]="true"
             [playgroundMode]="game.settings === game.playgroundSettings"
@@ -14,10 +14,23 @@
             [class.feedback-timeout]="d.timeout"
             [class.feedback-correct]="!d.timeout && d.validity"
             [class.feedback-incorrect]="!d.timeout && !d.validity"
+            role="status"
+            aria-live="polite"
         >
-            <div class="fs-1 fw-bold text-uppercase">
-                {{ d.timeout ? "Timeout" : d.validity ? "Correct": "Incorrect" }}
+            <div class="feedback-result">
+                <i class="bi feedback-icon" aria-hidden="true"
+                    [class.bi-hourglass-split]="d.timeout"
+                    [class.bi-check-circle]="!d.timeout && d.validity"
+                    [class.bi-x-circle]="!d.timeout && !d.validity"></i>
+                <span>{{ d.timeout ? "Timeout" : d.validity ? "Correct" : "Incorrect" }}</span>
             </div>
+            <div class="feedback-answer" *ngIf="!d.timeout; else timeoutAnswer">
+                <div>Your answer: {{ game.question.userAnswer ? "True" : "False" }}</div>
+                <div *ngIf="!d.validity">Correct answer: {{ game.question.isValid ? "True" : "False" }}</div>
+            </div>
+            <ng-template #timeoutAnswer>
+                <div class="feedback-answer">No answer given</div>
+            </ng-template>
         </div>
     </div>
 

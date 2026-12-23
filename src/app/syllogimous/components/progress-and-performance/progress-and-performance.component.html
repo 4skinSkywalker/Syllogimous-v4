@@ -1,65 +1,48 @@
 <div class="progressbars-wrap">
     <div class="progressbars">
-        <ng-container>
-            <div class="progress progressbar goal-progress">
-                <div
-                    class="progress-bar"
-                    [style.width]="dailyProgressPercentage + '%'"
-                >
-                </div>
-                <span class="goal-label">Daily time goal <span>{{dailyProgressPercentage}} %</span></span>
+        <div class="progress-group">
+            <div class="progress-heading"><span>Daily time goal</span><span>{{dailyProgressPercentage}} %</span></div>
+            <div class="progress progressbar goal-progress" role="progressbar" aria-label="Daily time goal" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="dailyProgressPercentage">
+                <div class="progress-bar" [style.width]="dailyProgressPercentage + '%'"></div>
             </div>
-        </ng-container>
+        </div>
     
         <ng-container *ngIf="!feedbackPage">
-            <div class="progress progressbar goal-progress">
-                <div
-                    class="progress-bar"
-                    [style.width]="weeklyProgressPercentage + '%'"
-                >
+            <div class="progress-group">
+                <div class="progress-heading"><span>Weekly time goal</span><span>{{weeklyProgressPercentage}} %</span></div>
+                <div class="progress progressbar goal-progress" role="progressbar" aria-label="Weekly time goal" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="weeklyProgressPercentage">
+                    <div class="progress-bar" [style.width]="weeklyProgressPercentage + '%'"></div>
                 </div>
-                <span class="goal-label">Weekly time goal <span>{{weeklyProgressPercentage}} %</span></span>
             </div>
         </ng-container>
 
         <ng-container *ngIf="!playgroundMode && feedbackPage && debug">
-            <div class="progress progressbar partials">
+            <div class="progress-group">
+                <div class="progress-heading"><span>{{ game.question.type }} performance</span></div>
+                <div class="partial-labels">
+                    <span appTooltip="This section represents the percentage of questions you have answered correctly for this question type over the last 10 questions of the same type." tooltipContainer="body">Correct: {{trainingUnitPercentage.right}}</span>
+                    <span appTooltip="This section shows the percentage of questions that timed out before you could answer for this question type over the last 10 questions of the same type." tooltipContainer="body">Timeout: {{trainingUnitPercentage.timeout}}</span>
+                    <span appTooltip="This section indicates the percentage of questions you answered incorrectly for this question type over the last 10 questions of the same type." tooltipContainer="body">Incorrect: {{trainingUnitPercentage.wrong}}</span>
+                </div>
+            <div class="progress progressbar partials" role="img" [attr.aria-label]="'Correct: ' + trainingUnitPercentage.right + ', timeout: ' + trainingUnitPercentage.timeout + ', incorrect: ' + trainingUnitPercentage.wrong">
                 <div
                     class="progress-bar text-center"
                     [style.left.%]="0"
                     [style.width]="trainingUnitPercentage.percentageRight + '%'"
-                    appTooltip="This section represents the percentage of questions you have answered correctly for this question type over the last 10 questions of the same type."
-                    tooltipContainer="body"
-                >
-                    <span class="px-2">
-                        {{trainingUnitPercentage.right}}
-                    </span>
-                </div>
+                ></div>
     
                 <div
                     class="progress-bar text-center"
                     [style.left.%]="trainingUnitPercentage.percentageRight"
                     [style.width]="trainingUnitPercentage.percentageTimeout + '%'"
-                    appTooltip="This section shows the percentage of questions that timed out before you could answer for this question type over the last 10 questions of the same type."
-                    tooltipContainer="body"
-                >
-                    <span class="px-2">
-                        {{trainingUnitPercentage.timeout}}
-                    </span>
-                </div>
+                ></div>
     
                 <div
-                    class="progress-bar text-center overflow-visible"
+                    class="progress-bar text-center"
                     [style.left.%]="trainingUnitPercentage.percentageRight + trainingUnitPercentage.percentageTimeout"
                     [style.width]="trainingUnitPercentage.percentageWrong + '%'"
-                    appTooltip="This section indicates the percentage of questions you answered incorrectly for this question type over the last 10 questions of the same type."
-                    tooltipContainer="body"
-                >
-                    <span class="px-2">
-                        {{trainingUnitPercentage.wrong}}
-                    </span>
-                    <span class="progress-label">{{ game.question.type }}</span>
-                </div>
+                ></div>
+            </div>
             </div>
         </ng-container>
     </div>

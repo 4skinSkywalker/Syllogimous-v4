@@ -3,3 +3,9 @@
     place-items: center;
     height: 100svh;
 }
+
+@media (max-width: 768px) {
+    :host {
+        height: 100dvh;
+    }
+}

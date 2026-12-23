@@ -1,5 +1,6 @@
 :host ::ng-deep {
     .playcard-header {
+        flex-shrink: 0;
         position: relative;
         z-index: 20;
         border-bottom: 2px solid rgba(var(--primary-color), 1);
@@ -7,6 +8,7 @@
     }
 
     .playcard-footer {
+        flex-shrink: 0;
         border-top: 2px solid rgba(var(--primary-color), 1);
         background: #0000;
     }
@@ -29,6 +31,8 @@
     .is-negated {
         color: var(--negated-color);
         font-style: italic;
+        text-decoration: underline dashed;
+        text-underline-offset: 0.2em;
     }
 
     .tier-badge {
@@ -90,7 +94,10 @@
 
     .playcard {
         width: 100vw;
+        height: 100svh;
+        height: 100dvh;
         max-height: 100svh;
+        max-height: 100dvh;
         border-radius: 0;
         box-shadow: none;
         margin: 0;

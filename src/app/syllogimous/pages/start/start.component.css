@@ -5,3 +5,12 @@
 input, label {
     cursor: pointer;
 }
+
+.start-body {
+    width: 100%;
+}
+
+.start-stats {
+    width: min(100%, 320px);
+    margin: 1.5rem auto 0;
+}

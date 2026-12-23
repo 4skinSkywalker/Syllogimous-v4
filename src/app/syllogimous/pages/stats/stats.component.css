@@ -1,0 +1,8 @@
+.stats-body {
+    width: 100%;
+    min-width: 0;
+}
+
+.stats-body > * {
+    min-width: 0;
+}

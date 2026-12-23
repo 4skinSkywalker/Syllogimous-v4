@@ -35,7 +35,7 @@ export class ModalService {
         return this.dialog.open(content, {
             ariaLabel: label,
             ariaModal: true,
-            panelClass: ['syllogimous-dialog', 'modal-content'],
+            panelClass: ['syllogimous-dialog', 'modal-dialog', 'modal-content'],
             closeOnNavigation: false,
         });
     }

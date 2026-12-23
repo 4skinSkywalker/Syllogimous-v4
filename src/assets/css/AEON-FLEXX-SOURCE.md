@@ -1,7 +1,7 @@
 # Aeon Flexx CSS: provenienza e integrazione
 
 - Sorgente: https://github.com/4skinSkywalker/Aeon-Flexx-CSS
-- Commit upstream: `46dadf4a4af69255b64467b02e0731cc28a975b6`.
+- Commit upstream: `9c6d9f901c5a10cced3fe65ae5e4ca9b3d4917cf`.
 - `aeon-flexx.css` e `../js/aeon-flexx.js` riprendono i file del commit indicato. Le terminazioni di riga possono differire.
 - Nel commit indicato non è presente un file di licenza: verificare i diritti d'uso con l'autore prima della distribuzione.
 

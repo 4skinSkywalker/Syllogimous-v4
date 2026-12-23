@@ -108,6 +108,16 @@ body::before {
   z-index: 100;
 }
 
+body.no-crt::before {
+  content: none;
+}
+
+body.no-glow {
+  --glow-opacity: 0;
+  --glow-strong-opacity: 0;
+  text-shadow: none;
+}
+
 /* Start of Typography */
 h1, h2, h3 {
   margin-bottom: var(--primary-space);
@@ -482,7 +492,7 @@ body.no-scanners .alert::before {
 /* Start of Accordion */
 .accordion {
   position: relative;
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .accordion-item {
@@ -560,7 +570,7 @@ body.no-scanners .alert::before {
 .alert-primary {
   color: rgba(var(--bg-color), 1);
   background-color: rgba(var(--primary-color), 1);
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .alert-primary::before {
@@ -580,7 +590,7 @@ body.no-scanners .alert::before {
 .badge {
   font-size: inherit;
   padding-inline: 0.25em;
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .badge-primary {
@@ -634,7 +644,7 @@ body.no-scanners .alert::before {
 
 .btn-primary,
 .btn-secondary {
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .btn-primary {
@@ -687,7 +697,7 @@ body.no-scanners .alert::before {
 /* Start of Card */
 .card {
   border: 2px solid rgba(var(--primary-color), 1);
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .card-header,
@@ -764,7 +774,7 @@ body.no-scanners .alert::before {
   padding: 2px;
   outline: 2px solid rgba(var(--primary-color), 1);
   cursor: pointer;
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .carousel-indicator:has(> .carousel-trigger:checked)::before {
@@ -874,7 +884,7 @@ body.no-scanners .alert::before {
   display: grid;
   padding: var(--tertiary-space) var(--secondary-space);
   border: 2px solid rgba(var(--primary-color), 1);
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
   border-top: none;
   text-decoration: none;
 }
@@ -914,7 +924,7 @@ body.no-scanners .alert::before {
 .modal-dialog {
   background-color: rgba(var(--bg-color), 1);
   border: 2px solid rgba(var(--primary-color), 1);
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .modal-title {
@@ -956,7 +966,7 @@ body.no-scanners .alert::before {
 /* Start of List Group */
 .list-group {
   border: 2px solid rgba(var(--primary-color), 1);
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .list-group-flush {
@@ -972,7 +982,7 @@ body.no-scanners .alert::before {
 }
 
 .list-group:not(.list-group-flush) .list-group-item {
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .list-group-item.active {
@@ -997,7 +1007,7 @@ body.no-scanners .alert::before {
 
 .nav-item {
   border: 2px solid rgba(var(--primary-color), 1);
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
   transition: all 400ms ease;
   cursor: pointer;
 }
@@ -1035,7 +1045,7 @@ button.nav-link {
   height: 20px;
   background-color: rgba(var(--primary-color), 0.2);
   border: 2px solid rgba(var(--primary-color), 1);
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .progress-bar {
@@ -1062,7 +1072,7 @@ button.nav-link {
   width: 100%;
   border-collapse: collapse;
   border-bottom: 2px solid rgba(var(--primary-color), 1);
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .table thead tr > *,
@@ -1151,7 +1161,7 @@ button.nav-link {
   background: transparent;
   color: rgba(var(--primary-color), 1);
   border: 2px solid rgba(var(--primary-color), 1);
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .form-control::placeholder {
@@ -1201,7 +1211,7 @@ textarea.form-control {
   background: rgb(var(--primary-color));
   border: 2px solid rgb(var(--primary-color));
   border-radius: 0;
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .form-range::-moz-range-thumb {
@@ -1211,7 +1221,7 @@ textarea.form-control {
   background: rgb(var(--primary-color));
   border: 2px solid rgb(var(--primary-color));
   border-radius: 0;
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .form-range:focus-visible {
@@ -1239,7 +1249,7 @@ textarea.form-control {
   background: transparent;
   color: rgba(var(--primary-color), 1);
   border: 2px solid rgba(var(--primary-color), 1);
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .form-select:disabled {
@@ -1306,7 +1316,7 @@ textarea.form-control {
   width: 25px;
   height: 25px;
   border: 2px solid rgba(var(--primary-color), 1);
-  box-shadow: 0 0 15px rgba(var(--primary-color), 0.5);
+  box-shadow: 0 0 15px rgba(var(--primary-color), var(--glow-opacity, 0.5));
 }
 
 .form-check-label:has(.form-check-input[type="radio"])::before {
@@ -1316,7 +1326,7 @@ textarea.form-control {
 .form-check-label:has(.form-check-input:checked)::before {
   background-color: rgba(var(--primary-color), 1);
   box-shadow:
-    0 0 15px rgba(var(--primary-color), 0.75),
+    0 0 15px rgba(var(--primary-color), var(--glow-strong-opacity, 0.75)),
     inset 0 0 0 2px rgba(var(--bg-color), 0.75);
 }
 

@@ -7,13 +7,23 @@ import { LS_COLOR_BLINDNESS_MODE, LS_DAILY_GOAL, LS_PREMISES_DOWN_THRESHOLD, LS_
 import { GameService } from '../../services/game.service';
 import { Subscription } from 'rxjs';
 
+const COLOR_BLINDNESS_CHOICES = [
+    { text: "None", value: "rgb(255, 107, 107)" },
+    { text: "Protanopia", value: "rgb(100, 213, 255)" },
+    { text: "Deuteranopia", value: "rgb(140, 225, 240)" },
+    { text: "Tritanopia", value: "rgb(255, 113, 141)" },
+    { text: "Achromatopsia", value: "rgb(245, 245, 245)" }
+];
+
+const getSavedColorBlindnessMode = () => {
+    const [name, value] = (localStorage.getItem(LS_COLOR_BLINDNESS_MODE) || '').split(';');
+    return COLOR_BLINDNESS_CHOICES.find(choice => choice.text === name)
+        || COLOR_BLINDNESS_CHOICES.find(choice => choice.value === value)
+        || COLOR_BLINDNESS_CHOICES[0];
+};
+
 export const loadColorBlindnessMode = () => {
-    const blindnessModeColor = localStorage.getItem(LS_COLOR_BLINDNESS_MODE);
-    if (blindnessModeColor) {
-        const [text, value] = blindnessModeColor.split(";");
-        console.log("Loaded color blindness mode:", {text, value});
-        document.documentElement.style.setProperty('--negated-color', value);
-    }
+    document.documentElement.style.setProperty('--negated-color', getSavedColorBlindnessMode().value);
 };
 
 @Component({
@@ -32,13 +42,7 @@ export class SettingsComponent {
     premisesUpThreshold = new FormControl(DEFAULT_PREMISES_UP_THRESHOLD);
     premisesDownThreshold = new FormControl(DEFAULT_PREMISES_DOWN_THRESHOLD);
 
-    colorBlindnessChoices = [
-        { text: "None", value: "rgb(128, 0, 0)" },
-        { text: "Protanopia", value: "rgb(73, 71, 0)", },
-        { text: "Deuteranopia", value: "rgb(80, 90, 0)" },
-        { text: "Tritanopia", value: "rgb(122, 0, 0)" },
-        { text: "Achromatopsia", value: "rgb(38, 38, 38)" }
-    ];
+    colorBlindnessChoices = COLOR_BLINDNESS_CHOICES;
     get defaultColorBlindnessMode() {
         return this.colorBlindnessChoices[0].value;
     }
@@ -82,11 +86,7 @@ export class SettingsComponent {
             .subscribe(v => localStorage.setItem(LS_PREMISES_DOWN_THRESHOLD, String(v)));
         this.subscriptions.push(premisesDownSubscription);
 
-        const colorBlindnessMode = localStorage.getItem(LS_COLOR_BLINDNESS_MODE);
-        if (colorBlindnessMode) {
-            const [text, value] = colorBlindnessMode.split(";");
-            this.colorBlindnessMode.setValue(value);
-        }
+        this.colorBlindnessMode.setValue(getSavedColorBlindnessMode().value);
         const colorBlindnessSubscription = this.colorBlindnessMode.valueChanges.subscribe(value => {
             const text = this.colorBlindnessChoices.find(choice => choice.value === value)?.text;
             const cmpKey = text + ";" + value;
