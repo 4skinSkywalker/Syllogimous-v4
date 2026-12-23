@@ -1,8 +1,8 @@
 <ng-template #questionInstructionsAndNotes>
     <ng-container *ngIf="{ instructions: game.question.instructions, notes: game.question.notes } as info">
         <div *ngIf="info.instructions?.length || info.notes?.length">
+            <div class="question-label text-muted"><i class="bi bi-info-circle question-label-icon" aria-hidden="true"></i> Instructions</div>
             <div *ngIf="info.instructions?.length">
-                <div class="small text-muted">Instructions</div>
                 <div class="instructions">
                     <div *ngFor="let instruction of info.instructions" [innerHTML]="instruction"></div>
                 </div>
@@ -16,7 +16,7 @@
 </ng-template>
 
 <app-card>
-    <div body class="battlefield">
+    <div body class="battlefield" [class.has-timer]="timerType !== '0'">
         <div *ngIf="timerType !== '0'" class="timerbar-wrap">
             <div class="timerbar-label"><span>Time remaining</span><span>{{gameTimerService.remainingSeconds}} s</span></div>
             <div class="progress timerbar" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="timerProgress" [attr.aria-valuetext]="gameTimerService.remainingSeconds + ' seconds remaining'">
@@ -25,37 +25,29 @@
         </div>
 
         <div [class.d-none]="gameMode === '0'">
-            <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Question" style="border: 0; box-shadow: none;">
+            <div class="carousel question-area" role="region" aria-roledescription="carousel" aria-label="Question" style="border: 0; box-shadow: none;">
                 <div class="carousel-inner" aria-live="polite">
                     <div class="carousel-item active" *ngIf="hasInstructions && slideIndex === 0">
-                        <div style="display: grid; place-items: center;">
-                            <ng-container *ngTemplateOutlet="questionInstructionsAndNotes"></ng-container>
-                        </div>
+                        <ng-container *ngTemplateOutlet="questionInstructionsAndNotes"></ng-container>
                     </div>
                     <ng-container *ngFor="let p of game.question.premises; let i = index; let last = last">
                         <div class="carousel-item active" *ngIf="slideIndex === i + (hasInstructions ? 1 : 0)">
-                            <div style="display: grid; place-items: center;"><div>
-                                <small class="text-muted">{{last ? "Last premise" : "Premise " + (i + 1)}}</small>
-                                <div class="question-content" [innerHTML]="p"></div>
-                            </div></div>
+                            <small class="question-label text-muted"><i class="bi bi-list-ul question-label-icon" aria-hidden="true"></i> {{last ? "Last premise" : "Premise " + (i + 1)}}</small>
+                            <div class="question-content" [innerHTML]="p"></div>
                         </div>
                     </ng-container>
                     <ng-container *ngIf="Array.isArray(game.question.conclusion); else conclusionsIsStringCarouselTemplate">
                         <ng-container *ngFor="let c of game.question.conclusion; let i = index; let last = last">
                             <div class="carousel-item active" *ngIf="slideIndex === i + conclusionSlideOffset">
-                                <div style="display: grid; place-items: center;"><div>
-                                    <small class="text-muted">{{last ? "Last conclusion" : "Conclusion " + (i + 1)}}</small>
-                                    <div class="question-content" [innerHTML]="c"></div>
-                                </div></div>
+                                <small class="question-label text-muted"><i class="bi bi-arrow-right-circle question-label-icon" aria-hidden="true"></i> {{last ? "Last conclusion" : "Conclusion " + (i + 1)}}</small>
+                                <div class="question-content" [innerHTML]="c"></div>
                             </div>
                         </ng-container>
                     </ng-container>
                     <ng-template #conclusionsIsStringCarouselTemplate>
                         <div class="carousel-item active" *ngIf="slideIndex === conclusionSlideOffset">
-                            <div style="display: grid; place-items: center;"><div>
-                                <small class="text-muted">Conclusion</small>
-                                <div class="question-content" [innerHTML]="game.question.conclusion"></div>
-                            </div></div>
+                            <small class="question-label text-muted"><i class="bi bi-arrow-right-circle question-label-icon" aria-hidden="true"></i> Conclusion</small>
+                            <div class="question-content" [innerHTML]="game.question.conclusion"></div>
                         </div>
                     </ng-template>
                 </div>
@@ -75,25 +67,25 @@
             </div>
         </div>
         
-        <div class="d-grid gap-4 question-block" [class.d-none]="gameMode !== '0'">
+        <div class="d-grid gap-4 question-block question-area" [class.d-none]="gameMode !== '0'">
             <ng-container *ngTemplateOutlet="questionInstructionsAndNotes"></ng-container>
 
             <div>
-                <div class="small text-muted">Premises</div>
+                <div class="question-label text-muted"><i class="bi bi-list-ul question-label-icon" aria-hidden="true"></i> Premises</div>
                 <div class="premises" *ngIf="game.question.premises as premises">
                     <div class="question-content" *ngFor="let p of premises" [innerHTML]="p"></div>
                 </div>
             </div>
 
             <div *ngIf="Array.isArray(game.question.conclusion); else conclusionIsStringTemplate">
-                <div class="small text-muted">Conclusion</div>
+                <div class="question-label text-muted"><i class="bi bi-arrow-right-circle question-label-icon" aria-hidden="true"></i> Conclusion</div>
                 <div class="conclusions" *ngIf="game.question.conclusion as conclusions">
                     <div class="question-content" *ngFor="let c of conclusions" [innerHTML]="c"></div>
                 </div>
             </div>
             <ng-template #conclusionIsStringTemplate>
                 <div>
-                    <div class="small text-muted">Conclusion</div>
+                    <div class="question-label text-muted"><i class="bi bi-arrow-right-circle question-label-icon" aria-hidden="true"></i> Conclusion</div>
                     <div class="question-content" [innerHTML]="game.question.conclusion"></div>
                 </div>
             </ng-template>

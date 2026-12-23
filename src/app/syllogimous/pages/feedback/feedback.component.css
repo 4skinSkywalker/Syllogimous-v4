@@ -1,5 +1,6 @@
 .feedback-content {
     width: 100%;
+    align-self: start;
 }
 
 .feedback-wrap {

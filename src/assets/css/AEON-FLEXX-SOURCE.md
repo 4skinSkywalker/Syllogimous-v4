@@ -1,8 +1,10 @@
-# Aeon Flexx CSS: provenienza e integrazione
+# Aeon Flexx CSS: Source and Integration
 
-- Sorgente: https://github.com/4skinSkywalker/Aeon-Flexx-CSS
-- Commit upstream: `9c6d9f901c5a10cced3fe65ae5e4ca9b3d4917cf`.
-- `aeon-flexx.css` e `../js/aeon-flexx.js` riprendono i file del commit indicato. Le terminazioni di riga possono differire.
-- Nel commit indicato non è presente un file di licenza: verificare i diritti d'uso con l'autore prima della distribuzione.
+- Source: https://github.com/4skinSkywalker/Aeon-Flexx-CSS
+- The project's npm scripts synchronize the source from the `main` branch before starting or building the app.
+- `aeon-flexx.css` and `../js/aeon-flexx.js` are local copies synchronized together from the same current revision of `main`. Line endings may differ.
+- The repository does not include a license file. Verify usage rights with the author before distribution.
 
-Il foglio è attivo e importa Share Tech Mono da Google Fonts. `aeon-compat.css` contiene gli adattamenti locali; lo script unificato è registrato in `angular.json` e gestisce range, self-type e i listener da tastiera preesistenti. Il componente Angular richiama l'API Aeon per sincronizzare i valori range aggiornati programmaticamente.
+The stylesheet is active and imports Share Tech Mono from Google Fonts. `aeon-compat.css` contains local adaptations; the unified script is registered in `angular.json` and handles range controls, self-type, and the existing keyboard listeners. The Angular component calls the Aeon API to synchronize programmatically updated range values.
+
+Synchronization requires network access and stops the operation if it fails. Direct `ng build` and `ng serve` commands bypass npm hooks: use `npm run build` and `npm start`, or run `npm run sync-aeon` first.

@@ -8,6 +8,7 @@ input, label {
 
 .start-body {
     width: 100%;
+    align-self: start;
 }
 
 .start-stats {

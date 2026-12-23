@@ -2,8 +2,14 @@
   "name": "multi-layout",
   "version": "0.0.0",
   "scripts": {
+    "sync-aeon": "node scripts/sync-aeon.js",
+    "prestart": "npm run sync-aeon",
     "start": "ng serve",
+    "prebuild": "npm run sync-aeon",
+    "build": "ng build",
+    "preprep-deploy:dev": "npm run sync-aeon",
     "prep-deploy:dev": "ng build --configuration=development --output-path docs --base-href /Syllogimous-v4/ && node -e \"require('fs').copyFileSync('docs/index.html', 'docs/404.html')\"",
+    "preprep-deploy:prod": "npm run sync-aeon",
     "prep-deploy:prod": "ng build --configuration=production --output-path docs --base-href /Syllogimous-v4/ && node -e \"require('fs').copyFileSync('docs/index.html', 'docs/404.html')\""
   },
   "private": true,

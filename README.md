@@ -2,6 +2,10 @@
 
 Syllogimous v4 is now available! Try it now at: [Syllogimous v4](https://4skinskywalker.github.io/Syllogimous-v4/)
 
+## Development and builds
+
+Use `npm start` to run the app and `npm run build` to build it. These commands and the `prep-deploy` scripts first synchronize Aeon Flexx CSS and JavaScript from its `main` branch; network access is required at build time. The resulting app includes the downloaded files locally. Direct `ng serve` or `ng build` commands bypass the synchronization; run `npm run sync-aeon` first if using them.
+
 ## TODO
 - Allow customization of the start of the week.
 - Introduce a setting to adjust the density of directions.
