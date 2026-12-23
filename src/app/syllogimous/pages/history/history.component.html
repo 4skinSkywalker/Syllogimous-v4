@@ -9,15 +9,19 @@
 
         <div class="d-grid py-3" style="gap: 2rem;">
             <div
-                class="card mx-md-3"
+                class="card history-question mx-md-3"
                 *ngFor="let q of questions"
                 [class.timeout]="q.userAnswer === undefined"
                 [class.correct]="q.userAnswer !== undefined && q.userAnswer === q.isValid"
                 [class.incorrect]="q.userAnswer !== undefined && q.userAnswer !== q.isValid"
             >
-                <div class="mode-title">{{q.playgroundMode ? "Playground Mode" : "Arcade Mode"}}</div>
-
-                <button class="copy-paste" (click)="copyQuestion(q)" appTooltip="Click here to copy the question raw JSON data">C</button>
+                <div class="history-heading">
+                    <div class="mode-title">
+                        {{q.playgroundMode ? "Playground Mode" : "Arcade Mode"}}
+                        <span class="history-result">{{ q.userAnswer === undefined ? "Timeout" : (q.userAnswer === q.isValid ? "Correct" : "Incorrect") }}</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary copy-paste" (click)="copyQuestion(q)" aria-label="Copy question as JSON" appTooltip="Copy question as JSON"><i class="bi bi-clipboard" aria-hidden="true"></i></button>
+                </div>
 
                 <div class="question-text">
                     <div *ngIf="q.instructions?.length || q.notes?.length">
@@ -54,27 +58,27 @@
                     </ng-template>
                 </div>
     
-                <small class="d-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="history-metadata">
                     <div class="bd-left">
-                        <div class="fw-bold">Type</div>
+                        <div class="fw-bold metadata-label">Type</div>
                         {{ q.type }}
                     </div>
     
                     <div class="bd-left">
-                        <div class="fw-bold">Correct Answer</div>
+                        <div class="fw-bold metadata-label">Correct<br>Answer</div>
                         {{ q.isValid }}
                     </div>
     
                     <div class="bd-left">
-                        <div class="fw-bold">User Answer</div>
+                        <div class="fw-bold metadata-label">User<br>Answer</div>
                         {{ (q.userAnswer === undefined) ? "Timeout" : q.userAnswer }}
                     </div>
     
                     <div class="bd-left">
-                        <div class="fw-bold">Time</div>
+                        <div class="fw-bold metadata-label">Time</div>
                         {{ (q.userAnswer === undefined) ? "Timeout" : (((q.answeredAt - q.createdAt) / 1000) | number:".1-1") + "s" }}
                     </div>
-                </small>
+                </div>
             </div>
 
             <div *ngIf="questions.length && questions.length !== allQuestions.length" class="d-flex justify-content-center">
