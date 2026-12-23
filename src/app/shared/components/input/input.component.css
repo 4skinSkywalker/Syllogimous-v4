@@ -39,3 +39,18 @@
     content: "Selected items will be shown here";
     color: #ccc;
 }
+
+.autocomplete-popup {
+    width: 100%;
+    max-height: 16rem;
+    overflow-y: auto;
+    z-index: 1050;
+}
+
+.autocomplete-limit {
+    white-space: pre-wrap;
+    color: #888;
+    font-size: 0.9rem;
+    padding: 0 10px 5px;
+    text-align: center;
+}

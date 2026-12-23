@@ -20,6 +20,12 @@ export class SearchRouterComponent {
     cmpControl = new FormControl();
     cmpFormatter = (cmp: any) => cmp.title;
 
+    highlight(result: string, term: string): { text: string; match: boolean }[] {
+        if (!term) return [{ text: result, match: false }];
+        const parts = result.split(new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'));
+        return parts.map((text, index) => ({ text, match: index % 2 === 1 }));
+    }
+
     constructor(
         private router: Router
     ) {

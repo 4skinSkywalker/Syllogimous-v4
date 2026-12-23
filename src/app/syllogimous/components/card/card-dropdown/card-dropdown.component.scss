@@ -1,0 +1,25 @@
+.dropdown-toggle::after {
+    margin-left: 0.5rem;
+}
+
+.dropdown-menu {
+    position: fixed;
+    max-height: calc(100vh - 16px);
+    max-width: calc(100vw - 16px);
+    width: max-content;
+    overflow-y: auto;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    border: 0;
+    box-shadow: none;
+}
+
+.dropdown-divider {
+    margin: 0.25rem 0;
+    border-top: 1px solid rgba(var(--primary-color), 0.4);
+}

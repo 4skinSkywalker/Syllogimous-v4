@@ -1,14 +1,15 @@
 <ng-template #toastTemplate let-toasts="toasts" let-position="position">
-    <ng-container *ngFor="let toast of toasts; let i = index; trackBy: trackById">
-        <ngb-toast
+    <ng-container *ngFor="let toast of toasts; trackBy: trackById">
+        <div
             *ngIf="toast.position === position"
-            style="font-size: 1.15rem; width: 500px;"
-            [class]="toast.classname"
-            [autohide]="true"
-            [delay]="toast.delay || 5000"
-            (hidden)="toastService.remove(toast)"
+            class="toast show"
+            style="font-size: 1.15rem; width: 500px; max-width: 100%;"
+            [ngClass]="toast.classname"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
         >
-            <div class="d-flex align-items-start">
+            <div class="toast-body d-flex align-items-start">
         
                 <div style="flex: 1 0 0;">
         
@@ -19,9 +20,9 @@
                     <ng-template #text>{{ toast.textOrTpl }}</ng-template>
                 </div>
         
-                <span style="cursor: pointer;" (click)="deleteToast(i)"><i class="bi bi-x-lg"></i></span>
+                <button type="button" class="btn-close" aria-label="Close" (click)="deleteToast(toast)"></button>
             </div>
-        </ngb-toast>
+        </div>
     </ng-container>
 </ng-template>
 

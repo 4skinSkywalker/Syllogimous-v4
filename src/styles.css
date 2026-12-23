@@ -15,10 +15,6 @@ html[darkmode] {
     flex-wrap: wrap;
 }
 
-.tooltip-inner {
-    max-width: 250px;
-}
-
 .dropdown-menu {
     padding: 0.25rem 0;
     overflow: hidden;

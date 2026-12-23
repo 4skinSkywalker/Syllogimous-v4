@@ -17,7 +17,7 @@
             >
                 <div class="mode-title">{{q.playgroundMode ? "Playground Mode" : "Arcade Mode"}}</div>
 
-                <button class="copy-paste" (click)="copyQuestion(q)" ngbTooltip="Click here to copy the question raw JSON data">C</button>
+                <button class="copy-paste" (click)="copyQuestion(q)" appTooltip="Click here to copy the question raw JSON data">C</button>
 
                 <div class="question-text">
                     <div *ngIf="q.instructions?.length || q.notes?.length">
@@ -86,7 +86,7 @@
     <div footer class="playcard-toolbar">
         <div>
             <button
-                class="btn btn-outline-primary"
+                class="btn btn-secondary"
                 (click)="router.navigate([EnumScreens.Start]);"
             >
                 <i class="bi bi-arrow-left"></i> Start

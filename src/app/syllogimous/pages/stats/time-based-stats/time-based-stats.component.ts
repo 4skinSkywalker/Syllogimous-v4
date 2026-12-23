@@ -9,6 +9,26 @@ import { formatTime } from 'src/app/utils/date';
     styleUrls: ['./time-based-stats.component.css']
 })
 export class TimeBasedStatsComponent {
+    premises = ['2', '3', '4', '5', '6+'];
+    activeTab = '2';
+
+    onTabKeydown(event: KeyboardEvent): void {
+        const tabs = Array.from((event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+        const current = tabs.indexOf(event.target as HTMLButtonElement);
+        if (current < 0) return;
+        let next: number;
+        switch (event.key) {
+            case 'ArrowRight': next = (current + 1) % tabs.length; break;
+            case 'ArrowLeft': next = (current - 1 + tabs.length) % tabs.length; break;
+            case 'Home': next = 0; break;
+            case 'End': next = tabs.length - 1; break;
+            default: return;
+        }
+        event.preventDefault();
+        tabs[next].click();
+        tabs[next].focus();
+    }
+
     formatTime = formatTime;
 
     questions: Question[] = [];

@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalService } from 'src/app/syllogimous/services/modal.service';
+import { firstValueFrom } from 'rxjs';
 import { LS_TIMER } from '../../../constants/local-storage.constants';
 import { ModalTimerSettingsComponent } from '../modal-timer-settings/modal-timer-settings.component';
 
@@ -11,7 +12,7 @@ import { ModalTimerSettingsComponent } from '../modal-timer-settings/modal-timer
 export class TimerChooseComponent {
     
     constructor(
-        private modalService: NgbModal
+        private modalService: ModalService
     ) {}
 
     ngAfterViewInit() {
@@ -22,8 +23,8 @@ export class TimerChooseComponent {
     async setTimer(timerType: string) {
         localStorage.setItem(LS_TIMER, timerType);
         if (timerType === "1") {
-            const modalRef = this.modalService.open(ModalTimerSettingsComponent, { centered: true });
-            await modalRef.result;
+            const modalRef = this.modalService.open(ModalTimerSettingsComponent, "Timer settings");
+            await firstValueFrom(modalRef.closed);
         }
     }
 }

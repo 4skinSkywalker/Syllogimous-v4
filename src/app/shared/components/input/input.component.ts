@@ -1,8 +1,7 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Optional, Output, Self, SimpleChanges } from '@angular/core';
 import { ControlContainer, FormControl, FormGroupDirective, NgControl } from '@angular/forms';
-import { NgbTypeahead, NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
 import { isEqual } from 'lodash';
-import { BehaviorSubject, debounceTime, distinctUntilChanged, filter, map, merge, Observable, OperatorFunction, Subject, takeUntil } from 'rxjs';
+import { BehaviorSubject, debounceTime, filter, map, merge, Observable, OperatorFunction, Subject, takeUntil, tap } from 'rxjs';
 import { guid } from 'src/app/utils/uuid';
 import { DUMMY_VALUE_ACCESSOR, defaultFilter, defaultFormatter, defaultLimitTextFactory, supportedTypes } from './constants';
 
@@ -10,6 +9,11 @@ export interface SelectOption {
     value: any;
     text: string;
     disabled?: boolean;
+}
+
+export interface TypeaheadSelectItemEvent {
+    item: any;
+    preventDefault(): void;
 }
 
 @Component({
@@ -73,13 +77,21 @@ export class InputComponent implements OnInit, OnDestroy {
     @Input("formatter") formatter = defaultFormatter;
     @Input("filter") filter = defaultFilter;
     @Input("template") template!: any;
-    @Output("selectItem") selectItemEmitter = new EventEmitter<NgbTypeaheadSelectItemEvent>();
+    @Output("selectItem") selectItemEmitter = new EventEmitter<TypeaheadSelectItemEvent>();
 
     @Input("customSearch") customSearch!: OperatorFunction<string, readonly any[]>;
     search!: OperatorFunction<string, readonly any[]>;
-    instance!: NgbTypeahead;
     focus$ = new Subject<string>();
     click$ = new Subject<string>();
+    text$ = new Subject<string>();
+    results: readonly any[] = [];
+    popupOpen = false;
+    activeIndex = -1;
+    searchTerm = '';
+    displayText = '';
+    hasFocus = false;
+    acceptResults = false;
+    searchPending = false;
 
     _autocompleteChoice!: any;
     set autocompleteChoice(value: any) {
@@ -134,9 +146,6 @@ export class InputComponent implements OnInit, OnDestroy {
             this.setAutocompleteSearch();
             this.setTaggerReactivity();
         }
-        if (["autocomplete", "tagger"].includes(this.type) && this.limit) {
-            this.appendLimitExplainerStylesheet();
-        }
 
         // Sync this.disabled value to ngControl status
         if (this.ngControl.disabled) {
@@ -167,9 +176,7 @@ export class InputComponent implements OnInit, OnDestroy {
 
     ngOnDestroy() {
         this.destroy$.next();
-        if (["autocomplete", "tagger"].includes(this.type) && this.limit) {
-            this.removeLimitExplainerStylesheet();
-        }
+        this.destroy$.complete();
     }
 
     handleErrors() {
@@ -224,32 +231,6 @@ export class InputComponent implements OnInit, OnDestroy {
     }
 
     // Start of Autocomplete
-    appendLimitExplainerStylesheet() {
-        // Create CSS for description
-        const css =
-`input[role="combobox"].autocomplete-${this.guid} + ngb-typeahead-window::before {
-    content: "${this.limitTextMaker(this.limit as number)}";
-    white-space: pre;
-    color: #888;
-    display: block;
-    font-size: 0.9rem;
-    padding: 0 10px 5px;
-    text-align: center;
-}`;
-        // Create stylesheet
-        const style = document.createElement("style");
-        style.id = "autocomplete-" + this.guid;
-        style.appendChild(document.createTextNode(css));
-        // Append stylesheet to head
-        const head = document.getElementsByTagName("head")[0];
-        head.appendChild(style);
-    }
-
-    removeLimitExplainerStylesheet() {
-        const el = document.getElementById("autocomplete-" + this.guid)!;
-        el.remove();
-    }
-
     // Add an ids to options in order to differentiate radios
     addOptionIds() {
         this.options$
@@ -264,11 +245,13 @@ export class InputComponent implements OnInit, OnDestroy {
     setAutocompleteSearch() {
         this.search = (text$: Observable<string>) => {
 
-            const debouncedText$ = text$.pipe(debounceTime(200), distinctUntilChanged());
-            const clicksWithClosedPopup$ = this.click$.pipe(filter(() => !this.instance.isPopupOpen()));
+            const debouncedText$ = text$.pipe(debounceTime(200));
+            const clicksWithClosedPopup$ = this.click$.pipe(filter(() => !this.popupOpen));
             const inputFocus$ = this.focus$;
 
-            const combined$ = merge(debouncedText$, inputFocus$, clicksWithClosedPopup$);
+            const combined$ = merge(debouncedText$, inputFocus$, clicksWithClosedPopup$).pipe(
+                tap(() => this.searchPending = false)
+            );
 
             let searchObs$;
             if (this.customSearch) {
@@ -292,11 +275,20 @@ export class InputComponent implements OnInit, OnDestroy {
 
             return searchObs$;
         };
+        this.search(this.text$).pipe(takeUntil(this.destroy$)).subscribe(results => {
+            if (this.searchPending) {
+                return;
+            }
+            this.results = results || [];
+            this.activeIndex = this.results.length ? 0 : -1;
+            this.popupOpen = this.hasFocus && this.acceptResults && this.results.length > 0;
+        });
     };
 
     setAutocompleteDefault() {
         if (this.ngControl.value) {
             this.autocompleteChoice = this.ngControl.value;
+            this.displayText = this.displayValue(this.ngControl.value);
         }
     }
 
@@ -305,6 +297,7 @@ export class InputComponent implements OnInit, OnDestroy {
             .pipe(takeUntil(this.destroy$))
             .subscribe(value => {
                 this._autocompleteChoice = value;
+                this.displayText = this.displayValue(value);
             });
     }
 
@@ -323,13 +316,93 @@ export class InputComponent implements OnInit, OnDestroy {
         }
     }
 
-    onAutocompleteClick(instance: NgbTypeahead, event: any) {
-        this.instance = instance;
-        this.click$.next(event.target.value);
+    displayValue(value: any): string {
+        return value == null ? '' : this.formatter(value, 0);
     }
 
-    selectItem(selectEvent: NgbTypeaheadSelectItemEvent) {
-        this.selectItemEmitter.emit(selectEvent);
+    onSearchInput(value: string) {
+        this.acceptResults = true;
+        this.searchPending = true;
+        this.results = [];
+        this.activeIndex = -1;
+        this.popupOpen = false;
+        this.searchTerm = value;
+        if (this.type === 'autocomplete' && this.ngControl.value !== null) {
+            this.ngControl.setValue(null);
+        }
+        this.displayText = value;
+        this.text$.next(value);
+    }
+
+    onSearchFocus(value: string) {
+        this.hasFocus = true;
+        this.acceptResults = true;
+        this.searchTerm = value;
+        this.focus$.next(value);
+    }
+
+    onSearchClick(value: string) {
+        if (!this.popupOpen) {
+            this.acceptResults = true;
+            this.click$.next(value);
+        }
+    }
+
+    onSearchBlur(input: HTMLInputElement) {
+        this.hasFocus = false;
+        this.acceptResults = false;
+        this.popupOpen = false;
+        this.markAsTouched();
+        input.value = this.type === 'autocomplete' ? this.displayValue(this.ngControl.value) : '';
+        this.displayText = input.value;
+    }
+
+    onSearchKeydown(event: KeyboardEvent) {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            if (!this.popupOpen) {
+                this.acceptResults = true;
+                this.focus$.next((event.target as HTMLInputElement).value);
+            } else if (this.results.length) {
+                const delta = event.key === 'ArrowDown' ? 1 : -1;
+                this.activeIndex = this.activeIndex < 0 ? (delta > 0 ? 0 : this.results.length - 1) :
+                    (this.activeIndex + delta + this.results.length) % this.results.length;
+            }
+            event.preventDefault();
+        } else if (event.key === 'Escape') {
+            this.acceptResults = false;
+            this.popupOpen = false;
+            event.preventDefault();
+        } else if (event.key === 'Enter' && this.popupOpen && this.activeIndex >= 0) {
+            event.preventDefault();
+            this.chooseResult(this.results[this.activeIndex], event.target as HTMLInputElement);
+        } else if (event.key === 'Enter' && this.type === 'tagger' && this.freeTag) {
+            this.freeTagOnEnter(event);
+            (event.target as HTMLInputElement).value = '';
+            this.displayText = '';
+            this.acceptResults = false;
+            this.popupOpen = false;
+        } else if (event.key === 'Tab') {
+            this.acceptResults = false;
+            this.popupOpen = false;
+        }
+    }
+
+    chooseResult(item: any, input: HTMLInputElement) {
+        let prevented = false;
+        const event: TypeaheadSelectItemEvent = { item, preventDefault: () => prevented = true };
+        if (this.type === 'tagger') {
+            this.taggerChoiceSelected(event);
+        } else {
+            this.selectItemEmitter.emit(event);
+            if (!prevented) {
+                this.autocompleteChoice = item;
+                this.ngControl.markAsDirty();
+            }
+        }
+        input.value = this.type === 'tagger' ? '' : this.displayValue(this.ngControl.value);
+        this.displayText = input.value;
+        this.acceptResults = false;
+        this.popupOpen = false;
     }
     // End of Autocomplete
 

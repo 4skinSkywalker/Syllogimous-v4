@@ -29,16 +29,15 @@
               "./node_modules/highlight.js/styles/magula.css",
               "./node_modules/animate.css/animate.min.css",
               "./node_modules/chartist/dist/index.css",
-              "src/assets/css/thickstrap.css",
+              "src/assets/css/aeon-flexx.css",
               "src/assets/css/custom-styles/base.css",
               "src/assets/css/custom-styles/layout.css",
               "src/assets/css/custom-styles/module.css",
               "src/assets/css/custom-styles/util.css",
-              "src/styles.css"
+              "src/styles.css",
+              "src/assets/css/aeon-compat.css"
             ],
-            "scripts": [
-              "./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
-            ]
+            "scripts": []
           },
           "configurations": {
             "production": {

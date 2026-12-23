@@ -43,6 +43,33 @@ export class TableComponent implements OnInit, OnChanges, OnDestroy {
     collectionSize!: number;
     page = 1;
 
+    get pageCount(): number {
+        return Math.max(1, Math.ceil(this.collectionSize / (this.pageSize || 1)));
+    }
+
+    get visiblePages(): (number | string)[] {
+        const count = this.pageCount;
+        const start = Math.max(1, Math.min(this.page - 1, count - 2));
+        const end = Math.min(count, start + 2);
+        const pages: (number | string)[] = [];
+        if (start > 1) {
+            pages.push(1);
+            if (start > 2) pages.push('…');
+        }
+        for (let i = start; i <= end; i++) pages.push(i);
+        if (end < count) {
+            if (end < count - 1) pages.push('…');
+            pages.push(count);
+        }
+        return pages;
+    }
+
+    goToPage(page: number | string) {
+        if (typeof page !== 'number' || page < 1 || page > this.pageCount || page === this.page) return;
+        this.page = page;
+        this.paginate();
+    }
+
     searchInput = new FormControl("", { nonNullable: true });
     searchInputRelay = new FormControl("", { nonNullable: true });
     lastTerm$ = new BehaviorSubject("");
@@ -188,6 +215,8 @@ export class TableComponent implements OnInit, OnChanges, OnDestroy {
     }
 
     paginate() {
+
+        this.page = Math.max(1, Math.min(this.page, this.pageCount));
 
         // Deselect items (to prevent keeping items not in view selected)
         this.sortedItems.forEach(item => item._selected = false);

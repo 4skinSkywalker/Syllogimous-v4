@@ -15,6 +15,37 @@ import { GameTimerService } from '../../services/game-timer.service';
 export class GameComponent {
     Array = Array;
     
+    slideIndex = 0;
+
+    get hasInstructions(): boolean {
+        return !!(this.game.question.instructions?.length || this.game.question.notes?.length);
+    }
+
+    get conclusionSlideOffset(): number {
+        return this.game.question.premises.length + (this.hasInstructions ? 1 : 0);
+    }
+
+    get slideCount(): number {
+        const conclusion = this.game.question.conclusion;
+        return this.conclusionSlideOffset + (Array.isArray(conclusion) ? conclusion.length : 1);
+    }
+
+    get timerProgress(): number {
+        return this.timerTimeSeconds > 0
+            ? Math.max(0, Math.min(100, 100 * this.gameTimerService.remainingSeconds / this.timerTimeSeconds))
+            : 0;
+    }
+
+    changeSlide(direction: number): void {
+        const count = this.slideCount;
+        if (!count) return;
+        if (this.gameMode === '2') {
+            if (direction > 0) this.slideIndex = Math.min(this.slideIndex + direction, count - 1);
+        } else {
+            this.slideIndex = (this.slideIndex + direction + count) % count;
+        }
+    }
+
     timerType;
     gameMode;
     timerTimeSeconds = 0;

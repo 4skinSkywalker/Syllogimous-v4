@@ -2,10 +2,6 @@
     display: block;
 }
 
-:host ::ng-deep .ngb-highlight {
-    background-color: #ff0;
-}
-
 :host ::ng-deep th {
     white-space: nowrap;
 }

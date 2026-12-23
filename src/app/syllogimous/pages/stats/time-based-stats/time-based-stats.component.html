@@ -22,17 +22,19 @@
     </li>
 </ul>
 
-<div *ngIf="{ value: '2' } as activeTab">
-    <ul
-        ngbNav
-        #nav="ngbNav"
-        [(activeId)]="activeTab.value"
-        class="nav-tabs"
-    >
-        <ng-container *ngFor="let ps of ['2', '3', '4', '5', '6+']">
-            <li [ngbNavItem]="ps">
-                <a ngbNavLink>{{ ps }} Ps</a>
-                <ng-template ngbNavContent>
+<div>
+    <ul class="nav nav-tabs" role="tablist" aria-label="Time by premises" (keydown)="onTabKeydown($event)">
+        <li class="nav-item" role="presentation" *ngFor="let ps of premises">
+            <button type="button" class="nav-link" role="tab" [class.active]="activeTab === ps"
+                [attr.id]="'time-tab-' + ps" [attr.aria-controls]="'time-panel-' + ps"
+                [attr.aria-selected]="activeTab === ps" [attr.tabindex]="activeTab === ps ? 0 : -1"
+                (click)="activeTab = ps">{{ ps }} Ps</button>
+        </li>
+    </ul>
+    <div class="tab-content shadow-sm overflow-hidden border border-top-0">
+        <div *ngFor="let ps of premises" class="tab-pane" [class.active]="activeTab === ps"
+            [hidden]="activeTab !== ps" role="tabpanel" tabindex="0"
+            [attr.id]="'time-panel-' + ps" [attr.aria-labelledby]="'time-tab-' + ps">
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item flex-between">
                             <b>Average Time per Answer</b>
@@ -54,13 +56,6 @@
                             <div>{{ ((timeBasedStats[ps]?.slowest / 1000) || 0) | number:".1-1" }} s</div>
                         </li>
                     </ul>
-                </ng-template>
-            </li>
-        </ng-container>
-    </ul>
-
-    <div
-        [ngbNavOutlet]="nav"
-        class="shadow-sm overflow-hidden border border-top-0"
-    ></div>
+        </div>
+    </div>
 </div>

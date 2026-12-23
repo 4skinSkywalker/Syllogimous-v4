@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { DialogRef } from '@angular/cdk/dialog';
 
 @Component({
     selector: 'app-modal-level-change',
@@ -12,7 +12,7 @@ export class ModalLevelChangeComponent {
     contents: string[] = [];
 
     constructor(
-        public activeModal: NgbActiveModal
+        public activeModal: DialogRef
     ) { }
 
     ngOnInit() {

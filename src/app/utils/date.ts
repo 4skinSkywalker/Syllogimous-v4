@@ -1,7 +1,12 @@
-import { NgbDateStruct } from "@ng-bootstrap/ng-bootstrap";
 import { MonthpickerStruct } from "../shared/components/monthpicker/monthpicker.component";
 
-export function isoToStruct(iso: string): NgbDateStruct | null {
+export interface DateStruct {
+    year: number;
+    month: number;
+    day: number;
+}
+
+export function isoToStruct(iso: string): DateStruct | null {
 
     if (!iso || !/\d{4}-[01]\d-[0-3]\d/.test(iso))
         return null;
@@ -10,7 +15,7 @@ export function isoToStruct(iso: string): NgbDateStruct | null {
     return { year, month, day };
 }
 
-export function structToIso(struct: NgbDateStruct | MonthpickerStruct): string | null {
+export function structToIso(struct: DateStruct | MonthpickerStruct): string | null {
 
     if (!struct || !struct.year || !struct.month)
         return null;

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { DialogRef } from '@angular/cdk/dialog';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { IDynamicField } from 'src/app/shared/components/dynamic-form/dynamic-form.component';
 import { EnumQuestionType } from 'src/app/syllogimous/constants/question.constants';
@@ -18,7 +18,7 @@ export class ModalTimerSettingsComponent {
     formData: any = {};
 
     constructor(
-        public activeModal: NgbActiveModal
+        public activeModal: DialogRef
     ) {
         this.load();
         for (const type of Object.values(EnumQuestionType)) {

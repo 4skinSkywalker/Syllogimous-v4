@@ -6,13 +6,11 @@
     position: relative;
 }
 
-.app-monthpicker__toggle {
-    position: absolute;
-    inset: 0 0 0 0;
-}
-
-.app-monthpicker__toggle::after {
-    all: unset !important;
+.app-monthpicker__icon-button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: inherit;
 }
 
 .app-monthpicker__reset-icon,

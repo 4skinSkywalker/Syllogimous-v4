@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
@@ -24,6 +23,7 @@ import { HackCasePipe } from './pipes/hack-case.pipe';
 import { HighlightDirective } from './directives/highlight';
 import { ToastsContainer } from './components/toasts-container/toasts-container.component';
 import { DynamicFormComponent } from './components/dynamic-form/dynamic-form.component';
+import { AccessibleTooltipDirective } from './directives/accessible-tooltip.directive';
 
 @NgModule({
     declarations: [
@@ -46,6 +46,7 @@ import { DynamicFormComponent } from './components/dynamic-form/dynamic-form.com
         MaskedInputDirective,
         AppSortableHeader,
         HighlightDirective,
+        AccessibleTooltipDirective,
         // Pipes
         HackCasePipe,
     ],
@@ -55,7 +56,6 @@ import { DynamicFormComponent } from './components/dynamic-form/dynamic-form.com
         RouterModule,
         FormsModule,
         ReactiveFormsModule,
-        NgbModule,
         CdkDropList,
         CdkDrag,
         ScrollingModule,
@@ -65,7 +65,6 @@ import { DynamicFormComponent } from './components/dynamic-form/dynamic-form.com
         RouterModule,
         FormsModule,
         ReactiveFormsModule,
-        NgbModule,
         CdkDropList,
         CdkDrag,
         ScrollingModule,
@@ -88,6 +87,7 @@ import { DynamicFormComponent } from './components/dynamic-form/dynamic-form.com
         MaskedInputDirective,
         AppSortableHeader,
         HighlightDirective,
+        AccessibleTooltipDirective,
         // Pipes
         HackCasePipe,
     ]

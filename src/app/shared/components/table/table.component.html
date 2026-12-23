@@ -1,19 +1,23 @@
 <ng-template #paginationTemplate>
 	<div class="d-flex flex-wrap justify-content-center gap-2">
 	
-		<ngb-pagination
-			[collectionSize]="collectionSize"
-			[(page)]="page"
-			[pageSize]="pageSize"
-			(pageChange)="paginate()"
-			[maxSize]="3"
-			[rotate]="true"
-			[boundaryLinks]="true"
-		></ngb-pagination>
+		<nav aria-label="Table pagination">
+			<ul class="pagination">
+				<li class="page-item"><button type="button" class="page-link" aria-label="First page" [disabled]="page === 1" (click)="goToPage(1)">«</button></li>
+				<li class="page-item"><button type="button" class="page-link" aria-label="Previous page" [disabled]="page === 1" (click)="goToPage(page - 1)">‹</button></li>
+				<li *ngFor="let pageNumber of visiblePages" class="page-item" [class.active]="pageNumber === page">
+					<button *ngIf="pageNumber !== '…'; else ellipsis" type="button" class="page-link" [attr.aria-label]="'Page ' + pageNumber" [attr.aria-current]="pageNumber === page ? 'page' : null" (click)="goToPage(pageNumber)">{{ pageNumber }}</button>
+					<ng-template #ellipsis><span class="page-link" aria-hidden="true">…</span></ng-template>
+				</li>
+				<li class="page-item"><button type="button" class="page-link" aria-label="Next page" [disabled]="page === pageCount" (click)="goToPage(page + 1)">›</button></li>
+				<li class="page-item"><button type="button" class="page-link" aria-label="Last page" [disabled]="page === pageCount" (click)="goToPage(pageCount)">»</button></li>
+			</ul>
+		</nav>
 	
 		<select
 			class="form-select"
 			style="width: auto"
+			aria-label="Rows per page"
 			[(ngModel)]="pageSize"
 			(ngModelChange)="paginate()"
 		>
@@ -95,11 +99,13 @@
 	
 						<td *ngIf="rowExpand">
 							<button
-								[id]="'row-expand-trigger-' + i"
+								[id]="_guid + '-row-expand-trigger-' + i"
+								type="button"
 								class="btn collapse-toggle"
 								(click)="_row.collapsed = !_row.collapsed"
 								[attr.aria-expanded]="!_row.collapsed"
-								aria-controls="collapseExample"
+								[attr.aria-label]="_row.collapsed ? 'Expand row details' : 'Collapse row details'"
+								[attr.aria-controls]="_guid + '-row-expand-' + i"
 							></button>
 						</td>
 			
@@ -115,9 +121,9 @@
 						></ng-container>
 					</tr>
 	
-					<tr *ngIf="rowExpand" class="has-row-expand">
+					<tr *ngIf="rowExpand" class="has-row-expand" [hidden]="_row.collapsed">
 						<td class="row-expand" [attr.colspan]="colspan + (rowExpand ? 1 : 0)">
-							<div #collapse="ngbCollapse" [(ngbCollapse)]="_row.collapsed">
+							<div [id]="_guid + '-row-expand-' + i">
 								<ng-container
 									*ngTemplateOutlet="
 										rowExpand;

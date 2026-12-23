@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalService } from 'src/app/syllogimous/services/modal.service';
+import { firstValueFrom } from 'rxjs';
 import { IDynamicField } from 'src/app/shared/components/dynamic-form/dynamic-form.component';
 import { areSettingsInvalid, QuestionSettings, Settings } from 'src/app/syllogimous/models/settings.models';
 import { GameService } from 'src/app/syllogimous/services/game.service';
@@ -34,7 +35,7 @@ export class PlaygroundModeComponent {
 
     constructor(
         public router: Router,
-        private modalService: NgbModal,
+        private modalService: ModalService,
         private game: GameService,
     ) {
         const settings = this.loadPlaygroundSettings() || new Settings();
@@ -116,7 +117,7 @@ export class PlaygroundModeComponent {
         // Check configuration
         this.validationError = areSettingsInvalid(settings);
         if (this.validationError) {
-            await this.modalService.open(content, { centered: true }).result;
+            await firstValueFrom(this.modalService.open(content, "Validation error").closed);
             return;
         }
 

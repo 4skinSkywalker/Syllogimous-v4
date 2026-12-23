@@ -10,7 +10,7 @@
 ></app-input>
 <ng-template #rt let-r="result" let-t="term">
     <div [routerLink]="r.path">
-        <ngb-highlight style="font-size: 1.05rem;" [result]="r.title" [term]="t"></ngb-highlight>
+        <span style="font-size: 1.05rem;"><ng-container *ngFor="let part of highlight(r.title, t)"><mark *ngIf="part.match; else plainText">{{ part.text }}</mark><ng-template #plainText>{{ part.text }}</ng-template></ng-container></span>
         <div style="font-size: 0.8rem; padding-left: 0.25rem; margin-bottom: 0.25rem;">{{ r.path }}</div>
     </div>
 </ng-template>

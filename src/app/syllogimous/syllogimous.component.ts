@@ -1,7 +1,8 @@
-import { Component, HostBinding } from "@angular/core";
+import { Component } from "@angular/core";
 
 @Component({
     selector: "app-syllogimous",
+    host: { class: "cyberground" },
     templateUrl: "./syllogimous.component.html",
     styleUrls: ["./syllogimous.component.scss"]
 })

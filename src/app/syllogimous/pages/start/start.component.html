@@ -1,11 +1,11 @@
 <app-card>
-    <div body style="min-width: 320px; padding-top: 3rem;">
+    <div body style="min-width: 320px; padding-top: 4rem;">
         <app-progress-and-performance></app-progress-and-performance>
         
         <ul class="list-group mb-4">
             <li class="list-group-item flex-between">
                 <b>Tier</b>
-                <div>{{ game.tier }} {{ game.score }} pts <small class="text-muted">(next {{nextTier}}<i [ngbTooltip]="pointsRemaining + ' pts left to this next level'" class="bi bi-info-circle ms-1"></i>)</small></div>
+                <div>{{ game.tier }} {{ game.score }} pts <small class="text-muted">(next {{nextTier}}<i [appTooltip]="pointsRemaining + ' pts left to this next level'" class="bi bi-info-circle ms-1"></i>)</small></div>
             </li>
     
             <li class="list-group-item flex-between">
@@ -45,7 +45,7 @@
         </ul>
 
         <div class="text-center">
-            <a class="btn btn-outline-primary" (click)="router.navigate([EnumScreens.Settings])">
+            <a class="btn btn-secondary" (click)="router.navigate([EnumScreens.Settings])">
                 <i class="bi bi-gear"></i> Settings
             </a>
         </div>
@@ -59,7 +59,7 @@
         >Arcade</button>
         <button
             style="width: 150px;"
-            class="btn btn-outline-primary"
+            class="btn btn-secondary"
             (click)="router.navigate([EnumScreens.PlaygroundMode])"
         >Playground</button>
     </div>

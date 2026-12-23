@@ -1,9 +1,9 @@
 <div class="progressbars-wrap">
     <div class="progressbars">
         <ng-container>
-            <div class="progress progressbar">
+            <div class="progress progressbar goal-progress">
                 <div
-                    class="progress-bar progress-1 position-relative overflow-visible"
+                    class="progress-bar progress-1"
                     [class.progress-2]="dailyProgressPercentage > 10"
                     [class.progress-3]="dailyProgressPercentage > 20"
                     [class.progress-4]="dailyProgressPercentage > 30"
@@ -15,16 +15,15 @@
                     [class.progress-10]="dailyProgressPercentage > 90"
                     [style.width]="dailyProgressPercentage + '%'"
                 >
-                    <span class="me-2">{{dailyProgressPercentage}} %</span>
-                    <span class="progress-label">Daily time goal</span>
                 </div>
+                <span class="goal-label">Daily time goal <span>{{dailyProgressPercentage}} %</span></span>
             </div>
         </ng-container>
     
         <ng-container *ngIf="!feedbackPage">
-            <div class="progress progressbar">
+            <div class="progress progressbar goal-progress">
                 <div
-                    class="progress-bar progress-1 position-relative overflow-visible"
+                    class="progress-bar progress-1"
                     [class.progress-2]="weeklyProgressPercentage > 10"
                     [class.progress-3]="weeklyProgressPercentage > 20"
                     [class.progress-4]="weeklyProgressPercentage > 30"
@@ -36,9 +35,8 @@
                     [class.progress-10]="weeklyProgressPercentage > 90"
                     [style.width]="weeklyProgressPercentage + '%'"
                 >
-                    <span class="me-2">{{weeklyProgressPercentage}} %</span>
-                    <span class="progress-label">Weekly time goal</span>
                 </div>
+                <span class="goal-label">Weekly time goal <span>{{weeklyProgressPercentage}} %</span></span>
             </div>
         </ng-container>
 
@@ -47,8 +45,8 @@
                 <div
                     class="progress-bar text-center"
                     [style.width]="trainingUnitPercentage.percentageRight + '%'"
-                    ngbTooltip="This section represents the percentage of questions you have answered correctly for this question type over the last 10 questions of the same type."
-                    container="body"
+                    appTooltip="This section represents the percentage of questions you have answered correctly for this question type over the last 10 questions of the same type."
+                    tooltipContainer="body"
                 >
                     <span class="px-2">
                         {{trainingUnitPercentage.right}}
@@ -58,8 +56,8 @@
                 <div
                     class="progress-bar text-center"
                     [style.width]="trainingUnitPercentage.percentageTimeout + '%'"
-                    ngbTooltip="This section shows the percentage of questions that timed out before you could answer for this question type over the last 10 questions of the same type."
-                    container="body"
+                    appTooltip="This section shows the percentage of questions that timed out before you could answer for this question type over the last 10 questions of the same type."
+                    tooltipContainer="body"
                 >
                     <span class="px-2">
                         {{trainingUnitPercentage.timeout}}
@@ -69,8 +67,8 @@
                 <div
                     class="progress-bar text-center position-relative overflow-visible"
                     [style.width]="trainingUnitPercentage.percentageWrong + '%'"
-                    ngbTooltip="This section indicates the percentage of questions you answered incorrectly for this question type over the last 10 questions of the same type."
-                    container="body"
+                    appTooltip="This section indicates the percentage of questions you answered incorrectly for this question type over the last 10 questions of the same type."
+                    tooltipContainer="body"
                 >
                     <span class="px-2">
                         {{trainingUnitPercentage.wrong}}

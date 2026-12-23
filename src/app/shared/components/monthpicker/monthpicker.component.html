@@ -2,8 +2,15 @@
     <input
         #mp
         class="app-month-picker__input form-control"
-        (focus)="openDropdown($event); blur()"
-        (keypress)="$event.preventDefault()"
+        (focus)="openDropdown($event)"
+        (click)="openDropdown($event)"
+        [id]="inputId"
+        readonly
+        [disabled]="disabled"
+        aria-haspopup="dialog"
+        [attr.aria-expanded]="isOpen"
+        [attr.aria-controls]="panelId"
+        [attr.aria-label]="label || name"
         [class.form-control-sm]="size === 'sm'"
         [class.form-control-lg]="size === 'lg'"
         [class.pseudo-disabled]="disabled"
@@ -14,44 +21,47 @@
     >
 </ng-template>
 
-<div #dd="ngbDropdown" ngbDropdown>
+<div class="dropdown">
 
     <label
         *ngIf="label && !floatingLabel"
         class="form-label"
-        (click)="openDropdown($event)"
+        [attr.for]="inputId"
     >
         {{ label }}
     </label>
 
     <div class="app-monthpicker">
 
-        <div 
-            *ngIf="!disabled"
-            class="app-monthpicker__toggle"
-            ngbDropdownToggle
-        ></div>
-
         <ng-container *ngIf="floatingLabel; else fixedLabel">
             <div class="form-floating">
                 <ng-container *ngTemplateOutlet="mpInputTemplate"></ng-container>
-                <label>{{ label }}</label>
+                <label [attr.for]="inputId">{{ label }}</label>
             </div>
         </ng-container>
         <ng-template #fixedLabel>
             <ng-container *ngTemplateOutlet="mpInputTemplate"></ng-container>
         </ng-template>
     
-        <i
+        <button
             *ngIf="ngControl.value"
-            class="app-monthpicker__reset-icon bi bi-x-lg"
+            type="button"
+            class="app-monthpicker__reset-icon bi bi-x-lg app-monthpicker__icon-button"
+            aria-label="Clear month"
+            [disabled]="disabled"
             (click)="reset($event)"
-        ></i>
+        ></button>
 
-        <i
-            class="app-monthpicker__calendar-icon bi bi-calendar3"
+        <button
+            type="button"
+            class="app-monthpicker__calendar-icon bi bi-calendar3 app-monthpicker__icon-button"
+            aria-label="Choose month"
+            aria-haspopup="dialog"
+            [attr.aria-expanded]="isOpen"
+            [attr.aria-controls]="panelId"
+            [disabled]="disabled"
             (click)="openDropdown($event)"
-        ></i>
+        ></button>
     </div>
 
     <div class="invalid-feedback" [class.d-block]="touched && ngControl.errors">
@@ -60,10 +70,10 @@
         </div>
     </div>
 
-    <div class="dropdown-menu p-3" ngbDropdownMenu>
+    <div *ngIf="isOpen" class="dropdown-menu show p-3" [id]="panelId" role="dialog" [attr.aria-label]="label || 'Choose month'">
 
         <div *ngIf="!removeYear" class="d-grid mb-3" style="justify-items: center;">
-            <select class="form-select" style="max-width: 7.5rem;" (change)="onYearSelected($event)">
+            <select class="form-select" aria-label="Year" style="max-width: 7.5rem;" (change)="onYearSelected($event)">
                 <option
                     *ngFor="let y of years"
                     [selected]="y.selected"
@@ -77,8 +87,11 @@
         <div class="d-grid gap-2" style="grid-template-columns: repeat(3, 1fr);">
             <button
                 *ngFor="let m of months"
-                class="btn btn-outline-primary text-uppercase"
+                type="button"
+                class="btn btn-secondary text-uppercase"
                 [class.highlight]="m.current"
+                [attr.aria-label]="monthNames[m.number - 1]"
+                [attr.aria-pressed]="ngControl.value?.month === m.number && (removeYear || ngControl.value?.year === year)"
                 [disabled]="m.disabled"
                 (click)="onMonthSelected(m.number)"
             >

@@ -7,7 +7,7 @@
 </div>
 
 <div class="d-grid gap-5">
-    <div *ngFor="let type of types">
+    <div *ngFor="let type of types; let typeIndex = index">
         <h2 class="text-center">{{ type }}</h2>
     
         <ul class="list-group my-3">
@@ -22,12 +22,19 @@
             </li>
         </ul>
     
-        <div *ngIf="{ initial: '2', premises: ['2','3','4','5','6+'] } as tabInfo">
-            <ul ngbNav #nav="ngbNav" [(activeId)]="tabInfo.initial" class="nav-tabs">
-                <ng-container *ngFor="let ps of tabInfo.premises">
-                    <li [ngbNavItem]="ps">
-                        <a ngbNavLink>{{ps}} Ps</a>
-                        <ng-template ngbNavContent>
+        <div>
+            <ul class="nav nav-tabs" role="tablist" [attr.aria-label]="type + ' premises'" (keydown)="onTabKeydown($event)">
+                <li class="nav-item" role="presentation" *ngFor="let ps of premises">
+                    <button type="button" class="nav-link" role="tab" [class.active]="(activeTabs[type] || '2') === ps"
+                        [attr.id]="'type-tab-' + typeIndex + '-' + ps" [attr.aria-controls]="'type-panel-' + typeIndex + '-' + ps"
+                        [attr.aria-selected]="(activeTabs[type] || '2') === ps" [attr.tabindex]="(activeTabs[type] || '2') === ps ? 0 : -1"
+                        (click)="activeTabs[type] = ps">{{ps}} Ps</button>
+                </li>
+            </ul>
+            <div class="tab-content shadow-sm overflow-hidden border border-top-0">
+                <div *ngFor="let ps of premises" class="tab-pane" [class.active]="(activeTabs[type] || '2') === ps"
+                    [hidden]="(activeTabs[type] || '2') !== ps" role="tabpanel" tabindex="0"
+                    [attr.id]="'type-panel-' + typeIndex + '-' + ps" [attr.aria-labelledby]="'type-tab-' + typeIndex + '-' + ps">
                             <ul class="list-group list-group-flush">
                                 <li class="list-group-item flex-between">
                                     <b>Average Time per Answer</b>
@@ -49,15 +56,8 @@
                                     <div>{{ (($any(typeBasedStats[type].stats)[ps]?.slowest / 1000) || 0) | number:".1-1" }} s</div>
                                 </li>
                             </ul>
-                        </ng-template>
-                    </li>
-                </ng-container>
-            </ul>
-            
-            <div
-                [ngbNavOutlet]="nav"
-                class="shadow-sm overflow-hidden border border-top-0"
-            ></div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

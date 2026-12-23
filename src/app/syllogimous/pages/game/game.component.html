@@ -18,65 +18,59 @@
 <app-card>
     <div body class="battlefield" [ngStyle]="{ width: (gameMode === '1' || gameMode === '2') ? '100%' : 'auto' }">
         <div class="timerbar-wrap">
-            <ngb-progressbar *ngIf="timerType !== '0'" class="timerbar" type="success" [value]="100 * gameTimerService.remainingSeconds / timerTimeSeconds">
+            <div *ngIf="timerType !== '0'" class="progress timerbar" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="timerProgress">
+                <div class="progress-bar bg-success" [style.width.%]="timerProgress">
                 <span class="me-2">{{gameTimerService.remainingSeconds}} s</span>
-            </ngb-progressbar>
+            </div>
+            </div>
         </div>
 
         <div [class.d-none]="gameMode === '0'">
-            <ngb-carousel
-                #carousel
-                [interval]="999999999"
-                [showNavigationArrows]="false"
-                [showNavigationIndicators]="false"
-                style="border: 0; box-shadow: none;"
-            >
-                <ng-template ngbSlide *ngIf="game.question.instructions?.length || game.question.notes?.length">
-                    <div style="display: grid; place-items: center;">
-                        <ng-container *ngTemplateOutlet="questionInstructionsAndNotes"></ng-container>
-                    </div>
-                </ng-template>
-
-                <ng-template ngbSlide *ngFor="let p of game.question.premises; let i = index; let last = last;">
-                    <div style="display: grid; place-items: center;">
-                        <div>
-                            <small class="text-muted">{{last ? "Last premise" : "Premise " + (i + 1)}}</small>
-                            <div [innerHTML]="p"></div>
+            <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Question" style="border: 0; box-shadow: none;">
+                <div class="carousel-inner" aria-live="polite">
+                    <div class="carousel-item active" *ngIf="hasInstructions && slideIndex === 0">
+                        <div style="display: grid; place-items: center;">
+                            <ng-container *ngTemplateOutlet="questionInstructionsAndNotes"></ng-container>
                         </div>
                     </div>
-                </ng-template>
-
-                <ng-container *ngIf="Array.isArray(game.question.conclusion); else conclusionsIsStringCarouselTemplate">
-                    <ng-template ngbSlide *ngFor="let c of game.question.conclusion; let i = index; let last = last;">
-                        <div style="display: grid; place-items: center;">
-                            <div>
-                                <small class="text-muted">{{last ? "Last conclusion" : "Conclusion " + (i + 1)}}</small>
-                                <div [innerHTML]="c"></div>
+                    <ng-container *ngFor="let p of game.question.premises; let i = index; let last = last">
+                        <div class="carousel-item active" *ngIf="slideIndex === i + (hasInstructions ? 1 : 0)">
+                            <div style="display: grid; place-items: center;"><div>
+                                <small class="text-muted">{{last ? "Last premise" : "Premise " + (i + 1)}}</small>
+                                <div [innerHTML]="p"></div>
+                            </div></div>
+                        </div>
+                    </ng-container>
+                    <ng-container *ngIf="Array.isArray(game.question.conclusion); else conclusionsIsStringCarouselTemplate">
+                        <ng-container *ngFor="let c of game.question.conclusion; let i = index; let last = last">
+                            <div class="carousel-item active" *ngIf="slideIndex === i + conclusionSlideOffset">
+                                <div style="display: grid; place-items: center;"><div>
+                                    <small class="text-muted">{{last ? "Last conclusion" : "Conclusion " + (i + 1)}}</small>
+                                    <div [innerHTML]="c"></div>
+                                </div></div>
                             </div>
-                        </div>
-                    </ng-template>
-                </ng-container>
-                <ng-template #conclusionsIsStringCarouselTemplate>
-                    <ng-template ngbSlide>
-                        <div style="display: grid; place-items: center;">
-                            <div>
+                        </ng-container>
+                    </ng-container>
+                    <ng-template #conclusionsIsStringCarouselTemplate>
+                        <div class="carousel-item active" *ngIf="slideIndex === conclusionSlideOffset">
+                            <div style="display: grid; place-items: center;"><div>
                                 <small class="text-muted">Conclusion</small>
                                 <div [innerHTML]="game.question.conclusion"></div>
-                            </div>
+                            </div></div>
                         </div>
                     </ng-template>
-                </ng-template>
-            </ngb-carousel>
+                </div>
+            </div>
     
             <div class="flex-between p-3" style="position: absolute; left: 0; bottom: 0; width: 100%;">
                 <button
                     class="btn border-0" style="box-shadow: none;"
-                    (click)="carousel.prev()"
+                    (click)="changeSlide(-1)"
                     [disabled]="gameMode === '2'"
                 >
                     <i class="bi bi-arrow-left"></i> Prev
                 </button>
-                <button class="btn border-0" style="box-shadow: none;" (click)="carousel.next()">
+                <button class="btn border-0" style="box-shadow: none;" (click)="changeSlide(1)" [disabled]="gameMode === '2' && slideIndex >= slideCount - 1">
                     Next <i class="bi bi-arrow-right"></i>
                 </button>
             </div>
@@ -108,8 +102,8 @@
     </div>
 
     <div footer class="d-flex gap-3 justify-content-center">
-        <button *ngIf="!trueButtonToTheRight" class="btn btn-lg btn-success col-md-3 col-4" (click)="game.checkQuestion(true)">True</button>
-        <button class="btn btn-lg btn-danger col-md-3 col-4" (click)="game.checkQuestion(false)">False</button>
-        <button *ngIf="trueButtonToTheRight" class="btn btn-lg btn-success col-md-3 col-4" (click)="game.checkQuestion(true)">True</button>
+        <button *ngIf="!trueButtonToTheRight" class="btn btn-lg btn-primary col-md-3 col-4" (click)="game.checkQuestion(true)">True</button>
+        <button class="btn btn-lg btn-secondary col-md-3 col-4" (click)="game.checkQuestion(false)">False</button>
+        <button *ngIf="trueButtonToTheRight" class="btn btn-lg btn-primary col-md-3 col-4" (click)="game.checkQuestion(true)">True</button>
     </div>
 </app-card>

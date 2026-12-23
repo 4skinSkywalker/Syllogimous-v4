@@ -1,8 +1,6 @@
-import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
 import { Subject, takeUntil } from 'rxjs';
-import { blur } from 'src/app/utils/dom';
 
 export interface MonthpickerStruct {
     year: number;
@@ -15,6 +13,14 @@ export interface MonthpickerStruct {
     styleUrls: ['./monthpicker.component.css']
 })
 export class MonthpickerComponent {
+
+    private static nextId = 0;
+    readonly panelId = `monthpicker-panel-${MonthpickerComponent.nextId++}`;
+    readonly inputId = `${this.panelId}-input`;
+    isOpen = false;
+    private restoringFocus = false;
+
+    constructor(private host: ElementRef<HTMLElement>) { }
 
     years: { selected: boolean, year: number }[] = [];
 
@@ -29,9 +35,6 @@ export class MonthpickerComponent {
     touched = false;
     destroy$ = new Subject<void>();
 
-    blur = blur;
-
-    @ViewChild("dd") dropdown!: NgbDropdown;
     @ViewChild("mp") monthpicker!: ElementRef<HTMLInputElement>;
 
     @Input("ngControl") ngControl!: FormControl<MonthpickerStruct | null>;
@@ -40,7 +43,13 @@ export class MonthpickerComponent {
     @Input("label") label?: string;
     @Input("placeholder") placeholder = "yyyy-mm";
     @Input("helper") helper?: string;
-    @Input("disabled") disabled = false;
+    private _disabled = false;
+    @Input("disabled")
+    set disabled(value: boolean) {
+        this._disabled = value;
+        if (value) this.isOpen = false;
+    }
+    get disabled(): boolean { return this._disabled; }
     @Input("floatingLabel") floatingLabel = false;
     @Input("lookahead") lookahead = 10;
     @Input("lookbehind") lookbehind = 10;
@@ -120,6 +129,7 @@ export class MonthpickerComponent {
 
     ngOnDestroy() {
         this.destroy$.next();
+        this.destroy$.complete();
     }
 
     handleErrors() {
@@ -185,7 +195,7 @@ export class MonthpickerComponent {
         };
         this.monthSelectEmitter.emit(selection);
         this.ngControl.setValue(selection);
-        this.dropdown.close();
+        this.closeDropdown(true);
     }
 
     reset(evt: Event) {
@@ -195,8 +205,38 @@ export class MonthpickerComponent {
     }
 
     openDropdown(evt: Event) {
-        evt.stopPropagation();
-        if (this.disabled) return;
-        this.dropdown.open();
+        if (this.disabled || this.restoringFocus) return;
+        this.isOpen = true;
+    }
+
+    closeDropdown(restoreFocus = false) {
+        this.isOpen = false;
+        if (restoreFocus && !this.disabled) {
+            this.restoringFocus = true;
+            this.monthpicker.nativeElement.focus();
+            this.restoringFocus = false;
+        }
+    }
+
+    @HostListener('document:click', ['$event'])
+    onDocumentClick(event: MouseEvent) {
+        if (this.isOpen && !this.host.nativeElement.contains(event.target as Node)) {
+            this.closeDropdown();
+        }
+    }
+
+    @HostListener('document:focusin', ['$event'])
+    onDocumentFocus(event: FocusEvent) {
+        if (this.isOpen && !this.host.nativeElement.contains(event.target as Node)) {
+            this.closeDropdown();
+        }
+    }
+
+    @HostListener('document:keydown.escape', ['$event'])
+    onEscape(event: KeyboardEvent) {
+        if (!this.isOpen) return;
+        event.preventDefault();
+        event.stopPropagation();
+        this.closeDropdown(true);
     }
 }

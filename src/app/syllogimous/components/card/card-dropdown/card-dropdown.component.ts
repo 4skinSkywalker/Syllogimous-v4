@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalService } from 'src/app/syllogimous/services/modal.service';
+import { firstValueFrom } from 'rxjs';
 import { LS_HISTORY, LS_PROPS } from 'src/app/syllogimous/constants/local-storage.constants';
 import { EnumScreens } from 'src/app/syllogimous/constants/game.constants';
 import { GameService } from 'src/app/syllogimous/services/game.service';
@@ -13,19 +14,108 @@ import { downloadFile } from 'src/app/utils/file';
 })
 export class CardDropdownComponent {
     EnumScreens = EnumScreens;
+    isOpen = false;
+    menuTop = 0;
+    menuLeft = 0;
+
+    @ViewChild('dropdownToggle') dropdownToggle!: ElementRef<HTMLButtonElement>;
+    @ViewChild('dropdownMenu') dropdownMenu!: ElementRef<HTMLElement>;
 
     constructor(
         public game: GameService,
         public router: Router,
-        private modalService: NgbModal,
+        private modalService: ModalService,
+        private element: ElementRef<HTMLElement>,
     ) { }
+
+    toggleMenu() {
+        if (this.isOpen) {
+            this.closeMenu();
+            return;
+        }
+        this.isOpen = true;
+        // The menu must be visible before its dimensions can be measured.
+        setTimeout(() => {
+            if (this.isOpen) { this.positionMenu(); }
+        });
+    }
+
+    closeMenu(restoreFocus = false) {
+        this.isOpen = false;
+        if (restoreFocus) { this.dropdownToggle.nativeElement.focus(); }
+    }
+
+    onMenuClick(event: MouseEvent) {
+        const target = event.target as HTMLElement;
+        if (!target.closest('.dropdown-item')) { return; }
+        const restoreFocus = !target.closest('[data-opens-dialog]')
+            && this.dropdownMenu.nativeElement.contains(document.activeElement);
+        this.closeMenu(restoreFocus);
+    }
+
+    onFocusOut(event: FocusEvent) {
+        if (this.isOpen && event.relatedTarget && !this.element.nativeElement.contains(event.relatedTarget as Node)) {
+            this.closeMenu();
+        }
+    }
+
+    onToggleKeydown(event: KeyboardEvent) {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') { return; }
+        event.preventDefault();
+        if (!this.isOpen) { this.toggleMenu(); }
+        setTimeout(() => {
+            if (this.isOpen) { this.onMenuKeydown(event); }
+        });
+    }
+
+    positionMenu() {
+        const toggle = this.dropdownToggle.nativeElement.getBoundingClientRect();
+        const menu = this.dropdownMenu.nativeElement.getBoundingClientRect();
+        const margin = 8;
+        this.menuLeft = Math.max(margin, Math.min(toggle.left, window.innerWidth - menu.width - margin));
+        this.menuTop = toggle.bottom + menu.height <= window.innerHeight - margin
+            ? toggle.bottom
+            : Math.max(margin, toggle.top - menu.height);
+    }
+
+    onMenuKeydown(event: KeyboardEvent) {
+        if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) { return; }
+        event.preventDefault();
+        const items = Array.from(this.dropdownMenu.nativeElement.querySelectorAll<HTMLElement>('.dropdown-item'));
+        if (!items.length) { return; }
+        const current = items.indexOf(document.activeElement as HTMLElement);
+        const index = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
+            : event.key === 'ArrowDown' ? (current + 1) % items.length
+            : (current <= 0 ? items.length - 1 : current - 1);
+        items[index].focus();
+    }
+
+    @HostListener('document:click', ['$event'])
+    onDocumentClick(event: MouseEvent) {
+        if (this.isOpen && !this.element.nativeElement.contains(event.target as Node)) { this.closeMenu(); }
+    }
+
+    @HostListener('document:keydown.escape', ['$event'])
+    onEscape(event: KeyboardEvent) {
+        if (this.isOpen) {
+            event.preventDefault();
+            event.stopPropagation();
+            this.closeMenu(true);
+        }
+    }
+
+    @HostListener('window:resize')
+    @HostListener('window:scroll')
+    onViewportChange() {
+        if (this.isOpen) { this.positionMenu(); }
+    }
 
     ngAfterViewInit() {
         this.toggleDarkmode(true);
     }
 
     async resetGame(content: any) {
-        await this.modalService.open(content, { centered: true }).result;
+        if (await firstValueFrom(this.modalService.open(content, "Confirm reset").closed) !== true) { return; }
 
         for (const lsProp of LS_PROPS) {
             localStorage.removeItem(lsProp);

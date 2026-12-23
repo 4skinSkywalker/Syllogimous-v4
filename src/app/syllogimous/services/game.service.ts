@@ -5,7 +5,8 @@ import { generatePolysyllogism, formatSylPremise, getRandomRuleValid, getRandomR
 import { NUMBER_WORDS } from "../constants/question.constants";
 import { EnumScreens, EnumTiers, ORDERED_QUESTION_TYPES, ORDERED_TIERS, TIER_SCORE_ADJUSTMENTS, TIER_SCORE_RANGES, TIERS_MATRIX } from "../constants/game.constants";
 import { LS_DONT_SHOW, LS_HISTORY, LS_SCORE, LS_TIMER } from "../constants/local-storage.constants";
-import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
+import { firstValueFrom } from "rxjs";
+import { ModalService } from "./modal.service";
 import { ModalLevelChangeComponent } from "../components/modal-level-change/modal-level-change.component";
 import { Router } from "@angular/router";
 import { canGenerateQuestion, QuestionSettings, Settings } from "../models/settings.models";
@@ -60,7 +61,7 @@ export class GameService {
     }
 
     constructor(
-        private modalService: NgbModal,
+        private modalService: ModalService,
         private router: Router,
         private progressAndPerformanceService: ProgressAndPerformanceService,
         private gameTimerService: GameTimerService,
@@ -233,19 +234,19 @@ export class GameService {
                 if ((timeout + wrong) / trainingUnitLength >= premisesDownThreshold) {
                     if (premises > minNumOfPremises) {
                         this.gameTimerService.stop();
-                        const modalRef = this.modalService.open(ModalLevelChangeComponent, { centered: true });
-                        modalRef.componentInstance.title = "Number of Premises Decreased";
-                        modalRef.componentInstance.content = `Your last <b>${trainingUnitLength}</b> answers for<br><b class="modal-level-type">${type}</b><br>have yielded this results:<div class="d-flex flex-row justify-content-center my-3"><span class="p-2"><b>${right}</b> right</span><span class="p-2 border-start border-end"><b>${timeout}</b> timeout</span><span class="p-2"><b>${wrong}</b> wrong</span></div>The number of premises for<br><b class="modal-level-type">${type}</b><br>has <b>decreased</b> to ${premises - 1}.`;
-                        await modalRef.result;
+                        const modalRef = this.modalService.open(ModalLevelChangeComponent, "Level change");
+                        modalRef.componentInstance!.title = "Number of Premises Decreased";
+                        modalRef.componentInstance!.content = `Your last <b>${trainingUnitLength}</b> answers for<br><b class="modal-level-type">${type}</b><br>have yielded this results:<div class="d-flex flex-row justify-content-center my-3"><span class="p-2"><b>${right}</b> right</span><span class="p-2 border-start border-end"><b>${timeout}</b> timeout</span><span class="p-2"><b>${wrong}</b> wrong</span></div>The number of premises for<br><b class="modal-level-type">${type}</b><br>has <b>decreased</b> to ${premises - 1}.`;
+                        await firstValueFrom(modalRef.closed);
                     }
                     this.progressAndPerformanceService.updateTrainingUnit(type, { premises: -1 });
                 } else if (right / trainingUnitLength >= premisesUpThreshold) {
                     if (premises < maxNumOfPremises) {
                         this.gameTimerService.stop();
-                        const modalRef = this.modalService.open(ModalLevelChangeComponent, { centered: true });
-                        modalRef.componentInstance.title = "Number of Premises Increased";
-                        modalRef.componentInstance.content = `Your last <b>${trainingUnitLength}</b> answers for<br><b class="modal-level-type">${type}</b><br>have yielded this results:<div class="d-flex flex-row justify-content-center my-3"><span class="p-2"><b>${right}</b> right</span><span class="p-2 border-start border-end"><b>${timeout}</b> timeout</span><span class="p-2"><b>${wrong}</b> wrong</span></div>The number of premises for<br><b class="modal-level-type">${type}</b><br>has <b>increased</b> to ${premises + 1}.`;
-                        await modalRef.result;
+                        const modalRef = this.modalService.open(ModalLevelChangeComponent, "Level change");
+                        modalRef.componentInstance!.title = "Number of Premises Increased";
+                        modalRef.componentInstance!.content = `Your last <b>${trainingUnitLength}</b> answers for<br><b class="modal-level-type">${type}</b><br>have yielded this results:<div class="d-flex flex-row justify-content-center my-3"><span class="p-2"><b>${right}</b> right</span><span class="p-2 border-start border-end"><b>${timeout}</b> timeout</span><span class="p-2"><b>${wrong}</b> wrong</span></div>The number of premises for<br><b class="modal-level-type">${type}</b><br>has <b>increased</b> to ${premises + 1}.`;
+                        await firstValueFrom(modalRef.closed);
                     }
                     this.progressAndPerformanceService.updateTrainingUnit(type, { premises: 1 });
                 }
@@ -272,14 +273,14 @@ export class GameService {
             // Level up/down
             if (currTier !== nextTier) {
                 this.gameTimerService.stop();
-                const modalRef = this.modalService.open(ModalLevelChangeComponent, { centered: true });
+                const modalRef = this.modalService.open(ModalLevelChangeComponent, "Level change");
 
                 if (ds > 0) {
-                    modalRef.componentInstance.title = "Level Up";
-                    modalRef.componentInstance.content = "Your hard work is paying off.<br>Keep going to unlock more question types and points!";
+                    modalRef.componentInstance!.title = "Level Up";
+                    modalRef.componentInstance!.content = "Your hard work is paying off.<br>Keep going to unlock more question types and points!";
                 } else if (ds < 0) {
-                    modalRef.componentInstance.title = "Level Down";
-                    modalRef.componentInstance.content = "Take this as a learning step.<br>Refocus your efforts and you’ll be back on top in no time!";
+                    modalRef.componentInstance!.title = "Level Down";
+                    modalRef.componentInstance!.content = "Take this as a learning step.<br>Refocus your efforts and you’ll be back on top in no time!";
                 }
             }
         }

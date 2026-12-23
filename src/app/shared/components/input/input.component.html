@@ -1,3 +1,17 @@
+﻿<ng-template #suggestions let-input="input">
+    <div *ngIf="popupOpen" class="autocomplete-popup dropdown-menu show" [id]="_name + '-listbox'" role="listbox">
+        <div *ngIf="limit" class="autocomplete-limit">{{ limitTextMaker($any(limit)) }}</div>
+        <button *ngFor="let result of results; let i = index" type="button" class="dropdown-item"
+            role="option" [id]="_name + '-option-' + i" [class.active]="i === activeIndex"
+            [attr.aria-selected]="i === activeIndex" (mousedown)="$event.preventDefault()"
+            (click)="chooseResult(result, input)">
+            <ng-container *ngIf="template; else defaultResult"
+                [ngTemplateOutlet]="template" [ngTemplateOutletContext]="{ $implicit: result, result: result, term: searchTerm }"></ng-container>
+            <ng-template #defaultResult>{{ formatter(result, i) }}</ng-template>
+        </button>
+    </div>
+</ng-template>
+
 <ng-template #invalidFeedback let-ngControl>
     <div class="invalid-feedback">
         <ng-container *ngIf="!onlyCustomErrors">
@@ -239,26 +253,27 @@
         <ng-container *ngSwitchCase="'autocomplete'">
             <div class="form-floating position-relative">
                 <input
-                    type="text"
-                    class="form-control"
-                    [ngClass]="'autocomplete-' + guid"
-                    #instance="ngbTypeahead"
-                    [id]="_name"
-                    [class.is-invalid]="isInvalid()" 
-                    [placeholder]="placeholder" 
-                    [ngbTypeahead]="search"
-                    [inputFormatter]="$any(formatter)"
-                    [resultFormatter]="$any(formatter)"
-                    [resultTemplate]="template"
-                    [editable]="false"
-                    [disabled]="disabled"
-                    [(ngModel)]="autocompleteChoice"
-                    (focus)="focus$.next($any($event).target.value)"
-                    (click)="onAutocompleteClick(instance, $event)"
-                    (change)="markAsTouched()"
-                    (blur)="markAsTouched()"
-                    (selectItem)="selectItem($event)"
-                />
+                        #searchInput
+                        type="text"
+                        class="form-control"
+                        role="combobox"
+                        aria-autocomplete="list"
+                        aria-haspopup="listbox"
+                        [attr.aria-expanded]="popupOpen"
+                        [attr.aria-controls]="popupOpen ? _name + '-listbox' : null"
+                        [attr.aria-activedescendant]="popupOpen && activeIndex >= 0 ? _name + '-option-' + activeIndex : null"
+                        [id]="_name"
+                        [class.is-invalid]="isInvalid()"
+                        [placeholder]="placeholder"
+                        [disabled]="disabled"
+                        [value]="displayText"
+                        (input)="onSearchInput(searchInput.value)"
+                        (focus)="onSearchFocus(searchInput.value)"
+                        (click)="onSearchClick(searchInput.value)"
+                        (keydown)="onSearchKeydown($event)"
+                        (blur)="onSearchBlur(searchInput)"
+                    />
+                    <ng-container *ngTemplateOutlet="suggestions; context: { input: searchInput }"></ng-container>
                 <label [for]="_name">{{ label }}</label>
                 <ng-container *ngTemplateOutlet="invalidFeedback; context: { $implicit: ngControl }"></ng-container>
                 <i
@@ -282,6 +297,7 @@
                         <button
                             type="button"
                             class="btn p-0 lh-0 fs-6 text-white"
+                            [disabled]="disabled" [attr.aria-label]="'Remove ' + formatter(tag, i)"
                             (click)="removeTag(tag)"
                         >
                             <i class="bi bi-x"></i>
@@ -290,27 +306,27 @@
                 </div>
                 <div class="form-floating position-relative">
                     <input
+                        #searchInput
                         type="text"
                         class="form-control"
-                        [ngClass]="'autocomplete-' + guid"
-                        #instance="ngbTypeahead"
+                        role="combobox"
+                        aria-autocomplete="list"
+                        aria-haspopup="listbox"
+                        [attr.aria-expanded]="popupOpen"
+                        [attr.aria-controls]="popupOpen ? _name + '-listbox' : null"
+                        [attr.aria-activedescendant]="popupOpen && activeIndex >= 0 ? _name + '-option-' + activeIndex : null"
                         [id]="_name"
                         [class.is-invalid]="isInvalid()"
                         [placeholder]="placeholder"
-                        [ngbTypeahead]="search"
-                        [inputFormatter]="$any(formatter)"
-                        [resultFormatter]="$any(formatter)"
-                        [resultTemplate]="template"
-                        [editable]="false"
                         [disabled]="disabled"
-                        [(ngModel)]="autocompleteChoice"
-                        (focus)="focus$.next($any($event).target.value)"
-                        (click)="onAutocompleteClick(instance, $event)"
-                        (change)="markAsTouched()"
-                        (blur)="markAsTouched()"
-                        (selectItem)="taggerChoiceSelected($event)"
-                        (keyup.enter)="freeTagOnEnter($event)"
+                        [value]="displayText"
+                        (input)="onSearchInput(searchInput.value)"
+                        (focus)="onSearchFocus(searchInput.value)"
+                        (click)="onSearchClick(searchInput.value)"
+                        (keydown)="onSearchKeydown($event)"
+                        (blur)="onSearchBlur(searchInput)"
                     />
+                    <ng-container *ngTemplateOutlet="suggestions; context: { input: searchInput }"></ng-container>
                     <label [for]="_name">{{ label }}</label>
                     <ng-container *ngTemplateOutlet="invalidFeedback; context: { $implicit: ngControl }"></ng-container>
                 </div>
@@ -537,26 +553,27 @@
                 <label *ngIf="label" class="form-label" [for]="_name">{{ label }}</label>
                 <div class="position-relative">
                     <input
+                        #searchInput
                         type="text"
                         class="form-control"
-                        [ngClass]="'autocomplete-' + guid"
-                        #instance="ngbTypeahead"
+                        role="combobox"
+                        aria-autocomplete="list"
+                        aria-haspopup="listbox"
+                        [attr.aria-expanded]="popupOpen"
+                        [attr.aria-controls]="popupOpen ? _name + '-listbox' : null"
+                        [attr.aria-activedescendant]="popupOpen && activeIndex >= 0 ? _name + '-option-' + activeIndex : null"
                         [id]="_name"
                         [class.is-invalid]="isInvalid()"
                         [placeholder]="placeholder"
-                        [ngbTypeahead]="search"
-                        [inputFormatter]="$any(formatter)"
-                        [resultFormatter]="$any(formatter)"
-                        [resultTemplate]="template"
-                        [editable]="false"
                         [disabled]="disabled"
-                        [(ngModel)]="autocompleteChoice"
-                        (focus)="focus$.next($any($event).target.value)"
-                        (click)="onAutocompleteClick(instance, $event)"
-                        (change)="markAsTouched()"
-                        (blur)="markAsTouched()"
-                        (selectItem)="selectItem($event)"
+                        [value]="displayText"
+                        (input)="onSearchInput(searchInput.value)"
+                        (focus)="onSearchFocus(searchInput.value)"
+                        (click)="onSearchClick(searchInput.value)"
+                        (keydown)="onSearchKeydown($event)"
+                        (blur)="onSearchBlur(searchInput)"
                     />
+                    <ng-container *ngTemplateOutlet="suggestions; context: { input: searchInput }"></ng-container>
                     <ng-container *ngTemplateOutlet="invalidFeedback; context: { $implicit: ngControl }"></ng-container>
                     <i
                         *ngIf="ngControl.value && ngControl.status !== 'DISABLED' && !disabled"
@@ -581,34 +598,37 @@
                         <button
                             type="button"
                             class="btn p-0 lh-0 fs-6 text-white"
+                            [disabled]="disabled" [attr.aria-label]="'Remove ' + formatter(tag, i)"
                             (click)="removeTag(tag)"
                         >
                             <i class="bi bi-x"></i>
                         </button>
                     </span>
                 </div>
+                <div class="position-relative">
                 <input
-                    type="text"
-                    class="form-control"
-                    [ngClass]="'autocomplete-' + guid"
-                    #instance="ngbTypeahead"
-                    [id]="_name"
-                    [class.is-invalid]="isInvalid()"
-                    [placeholder]="placeholder"
-                    [ngbTypeahead]="search"
-                    [inputFormatter]="$any(formatter)"
-                    [resultFormatter]="$any(formatter)"
-                    [resultTemplate]="template"
-                    [editable]="false"
-                    [disabled]="disabled"
-                    [(ngModel)]="autocompleteChoice"
-                    (focus)="focus$.next($any($event).target.value)"
-                    (click)="onAutocompleteClick(instance, $event)"
-                    (change)="markAsTouched()"
-                    (blur)="markAsTouched()"
-                    (selectItem)="taggerChoiceSelected($event)"
-                    (keyup.enter)="freeTagOnEnter($event)"
-                />
+                        #searchInput
+                        type="text"
+                        class="form-control"
+                        role="combobox"
+                        aria-autocomplete="list"
+                        aria-haspopup="listbox"
+                        [attr.aria-expanded]="popupOpen"
+                        [attr.aria-controls]="popupOpen ? _name + '-listbox' : null"
+                        [attr.aria-activedescendant]="popupOpen && activeIndex >= 0 ? _name + '-option-' + activeIndex : null"
+                        [id]="_name"
+                        [class.is-invalid]="isInvalid()"
+                        [placeholder]="placeholder"
+                        [disabled]="disabled"
+                        [value]="displayText"
+                        (input)="onSearchInput(searchInput.value)"
+                        (focus)="onSearchFocus(searchInput.value)"
+                        (click)="onSearchClick(searchInput.value)"
+                        (keydown)="onSearchKeydown($event)"
+                        (blur)="onSearchBlur(searchInput)"
+                    />
+                    <ng-container *ngTemplateOutlet="suggestions; context: { input: searchInput }"></ng-container>
+                </div>
                 <ng-container *ngTemplateOutlet="invalidFeedback; context: { $implicit: ngControl }"></ng-container>
             </div>
         </ng-container>
@@ -682,3 +702,5 @@
 </ng-container>
 
 <div *ngIf="helper" class="form-text input-helper">{{ helper }}</div>
+
+
