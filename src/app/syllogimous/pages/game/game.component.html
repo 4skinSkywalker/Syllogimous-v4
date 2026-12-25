@@ -16,7 +16,7 @@
 </ng-template>
 
 <app-card>
-    <div body class="battlefield" [class.has-timer]="timerType !== '0'">
+    <div body class="battlefield">
         <div *ngIf="timerType !== '0'" class="timerbar-wrap">
             <div class="timerbar-label"><span>Time remaining</span><span>{{gameTimerService.remainingSeconds}} s</span></div>
             <div class="progress timerbar" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="timerProgress" [attr.aria-valuetext]="gameTimerService.remainingSeconds + ' seconds remaining'">

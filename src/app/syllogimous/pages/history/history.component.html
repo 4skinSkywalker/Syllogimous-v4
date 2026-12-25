@@ -18,7 +18,7 @@
                 <div class="history-heading">
                     <div class="mode-title">
                         {{q.playgroundMode ? "Playground Mode" : "Arcade Mode"}}
-                        <span class="history-result">{{ q.userAnswer === undefined ? "Timeout" : (q.userAnswer === q.isValid ? "Correct" : "Incorrect") }}</span>
+                        <span class="history-result"><span aria-hidden="true">{{ q.userAnswer === undefined ? "—" : (q.userAnswer === q.isValid ? "✓" : "✕") }}</span> {{ q.userAnswer === undefined ? "Timeout" : (q.userAnswer === q.isValid ? "Correct" : "Incorrect") }}</span>
                     </div>
                     <button type="button" class="btn btn-secondary copy-paste" (click)="copyQuestion(q)" aria-label="Copy question as JSON" appTooltip="Copy question as JSON"><i class="bi bi-clipboard" aria-hidden="true"></i></button>
                 </div>
@@ -65,6 +65,11 @@
                     </div>
     
                     <div class="bd-left">
+                        <div class="fw-bold metadata-label">Time</div>
+                        {{ (q.userAnswer === undefined) ? "Timeout" : (((q.answeredAt - q.createdAt) / 1000) | number:".1-1") + "s" }}
+                    </div>
+
+                    <div class="bd-left">
                         <div class="fw-bold metadata-label">Correct<br>Answer</div>
                         {{ q.isValid }}
                     </div>
@@ -74,10 +79,6 @@
                         {{ (q.userAnswer === undefined) ? "Timeout" : q.userAnswer }}
                     </div>
     
-                    <div class="bd-left">
-                        <div class="fw-bold metadata-label">Time</div>
-                        {{ (q.userAnswer === undefined) ? "Timeout" : (((q.answeredAt - q.createdAt) / 1000) | number:".1-1") + "s" }}
-                    </div>
                 </div>
             </div>
 

@@ -9,6 +9,17 @@ import { DialogRef } from '@angular/cdk/dialog';
 export class ModalLevelChangeComponent {
     @Input("title") title?: string;
     @Input("content") content?: string;
+    @Input() previousTier?: string;
+    @Input() nextTier?: string;
+    @Input() premisesChange?: {
+        category: string;
+        previous: number;
+        next: number;
+        answerCount: number;
+        right: number;
+        wrong: number;
+        timeout: number;
+    };
     contents: string[] = [];
 
     constructor(

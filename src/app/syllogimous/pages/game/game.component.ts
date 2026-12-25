@@ -67,6 +67,10 @@ export class GameComponent {
     }
 
     ngOnInit() {
+        if (this.game.currentQuestionAnswered) {
+            this.router.navigate([EnumScreens.Feedback]);
+            return;
+        }
         switch(this.timerType) {
             case '1': {
                 console.log("Custom timer");

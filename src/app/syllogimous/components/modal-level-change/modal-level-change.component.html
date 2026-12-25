@@ -1,9 +1,20 @@
-<div class="modal-body p-5 text-center">
-    <h4 [innerHTML]="title"></h4>
+<div class="modal-body level-change text-center">
+    <h4 class="mb-0" [innerHTML]="title"></h4>
 
-    <div class="my-4" style="font-size: 1.15rem;">
+    <div *ngIf="previousTier && nextTier" class="tier-transition" aria-label="Level change">
+        <span>{{ previousTier }}</span>
+        <span aria-hidden="true">→</span>
+        <strong>{{ nextTier }}</strong>
+    </div>
+
+    <div *ngIf="premisesChange as change" class="premises-summary">
+        <div><strong>{{ change.category }}</strong></div>
+        <div class="premises-transition">Premises: <strong>{{ change.previous }} → {{ change.next }}</strong></div>
+    </div>
+
+    <div *ngIf="contents.length" class="level-message">
         <div *ngFor="let content of contents" [innerHTML]="content"></div>
     </div>
 
-    <button class="btn btn-primary" (click)="activeModal.close('Ok click')">Got It!</button>
+    <button class="btn btn-primary" (click)="activeModal.close('Ok click')">{{ premisesChange ? 'Got it' : 'Got It!' }}</button>
 </div>

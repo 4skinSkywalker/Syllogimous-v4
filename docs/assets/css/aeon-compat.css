@@ -76,6 +76,8 @@ label:has(input[type="radio"]:not(:disabled):not(.pseudo-disabled)) {
 
 .btn-lg { padding: .75rem 1rem; font-size: 1.25rem; }
 .btn-close { color: rgb(var(--primary-color)); background: transparent; border: 0; }
+.modal-header .btn-close { flex: 0 0 44px; width: 44px; height: 44px; padding: 0; font-size: 1.75rem; line-height: 1; }
+.modal-header .btn-close::before { content: "\00d7"; }
 .bg-success { background-color: #00cccc !important; }
 .bg-secondary { background-color: #303030 !important; color: rgb(var(--primary-color)); }
 .bg-white { background-color: rgb(var(--bg-color)) !important; }

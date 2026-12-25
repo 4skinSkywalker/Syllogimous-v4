@@ -25,6 +25,11 @@ export class GameService {
     _score = 0;
     history: Question[] = [];
     question;
+    private answeredQuestions = new WeakSet<Question>();
+
+    get currentQuestionAnswered(): boolean {
+        return this.answeredQuestions.has(this.question);
+    }
     playgroundSettings?: Settings;
     logger = new Logger("info", true);
 
@@ -206,16 +211,21 @@ export class GameService {
     }
 
     async checkQuestion(value?: boolean) {
-        this.question.userAnswer = value;
-        this.question.answeredAt = Date.now();
-        this.question.timerTypeOnAnswer = localStorage.getItem(LS_TIMER) || "0";
-        this.question.playgroundMode = this.settings === this.playgroundSettings;
+        const question = this.question;
+        if (this.answeredQuestions.has(question)) return;
+        // Claim the question before any side effects or asynchronous modal waits.
+        this.answeredQuestions.add(question);
 
-        const type = this.question.type;
-        const isQuestionValid = this.question.userAnswer === this.question.isValid;
+        question.userAnswer = value;
+        question.answeredAt = Date.now();
+        question.timerTypeOnAnswer = localStorage.getItem(LS_TIMER) || "0";
+        question.playgroundMode = this.settings === this.playgroundSettings;
+
+        const type = question.type;
+        const isQuestionValid = question.userAnswer === question.isValid;
 
         // Playground doesn't progress tiers
-        if (!this.question.playgroundMode) {
+        if (!question.playgroundMode) {
             if (value == null) {
                 this.progressAndPerformanceService.updateTrainingUnit(type, { timeout: 1 });
             } else if (isQuestionValid) {
@@ -227,7 +237,7 @@ export class GameService {
             const { right, timeout, wrong } = this.progressAndPerformanceService.calcTrainingUnitPercentages(type);
             const { trainingUnitLength, premisesUpThreshold, premisesDownThreshold } = this.progressAndPerformanceService.getTrainingUnitSettings();
             if (right + timeout + wrong >= trainingUnitLength) {
-                this.progressAndPerformanceService.restartTrainingUnit(this.question.type);
+                this.progressAndPerformanceService.restartTrainingUnit(question.type);
                 const { premises } = this.progressAndPerformanceService.getTrainingUnit(type);
                 const { minNumOfPremises, maxNumOfPremises } = QUESTION_TYPE_SETTING_PARAMS[type];
 
@@ -235,8 +245,8 @@ export class GameService {
                     if (premises > minNumOfPremises) {
                         this.gameTimerService.stop();
                         const modalRef = this.modalService.open(ModalLevelChangeComponent, "Level change");
-                        modalRef.componentInstance!.title = "Number of Premises Decreased";
-                        modalRef.componentInstance!.content = `Your last <b>${trainingUnitLength}</b> answers for<br><b class="modal-level-type">${type}</b><br>have yielded this results:<div class="d-flex flex-row justify-content-center my-3"><span class="p-2"><b>${right}</b> right</span><span class="p-2 border-start border-end"><b>${timeout}</b> timeout</span><span class="p-2"><b>${wrong}</b> wrong</span></div>The number of premises for<br><b class="modal-level-type">${type}</b><br>has <b>decreased</b> to ${premises - 1}.`;
+                        modalRef.componentInstance!.title = "Premises adjusted";
+                        modalRef.componentInstance!.premisesChange = { category: type, previous: premises, next: premises - 1, answerCount: trainingUnitLength, right, wrong, timeout };
                         await firstValueFrom(modalRef.closed);
                     }
                     this.progressAndPerformanceService.updateTrainingUnit(type, { premises: -1 });
@@ -244,8 +254,8 @@ export class GameService {
                     if (premises < maxNumOfPremises) {
                         this.gameTimerService.stop();
                         const modalRef = this.modalService.open(ModalLevelChangeComponent, "Level change");
-                        modalRef.componentInstance!.title = "Number of Premises Increased";
-                        modalRef.componentInstance!.content = `Your last <b>${trainingUnitLength}</b> answers for<br><b class="modal-level-type">${type}</b><br>have yielded this results:<div class="d-flex flex-row justify-content-center my-3"><span class="p-2"><b>${right}</b> right</span><span class="p-2 border-start border-end"><b>${timeout}</b> timeout</span><span class="p-2"><b>${wrong}</b> wrong</span></div>The number of premises for<br><b class="modal-level-type">${type}</b><br>has <b>increased</b> to ${premises + 1}.`;
+                        modalRef.componentInstance!.title = "Level up!";
+                        modalRef.componentInstance!.premisesChange = { category: type, previous: premises, next: premises + 1, answerCount: trainingUnitLength, right, wrong, timeout };
                         await firstValueFrom(modalRef.closed);
                     }
                     this.progressAndPerformanceService.updateTrainingUnit(type, { premises: 1 });
@@ -266,7 +276,7 @@ export class GameService {
                 }
             }
 
-            this.question.userScore = this.score;
+            question.userScore = this.score;
 
             const nextTier = this.tier;
 
@@ -274,22 +284,24 @@ export class GameService {
             if (currTier !== nextTier) {
                 this.gameTimerService.stop();
                 const modalRef = this.modalService.open(ModalLevelChangeComponent, "Level change");
+                modalRef.componentInstance!.previousTier = currTier;
+                modalRef.componentInstance!.nextTier = nextTier;
 
                 if (ds > 0) {
                     modalRef.componentInstance!.title = "Level Up";
-                    modalRef.componentInstance!.content = "Your hard work is paying off.<br>Keep going to unlock more question types and points!";
+                    modalRef.componentInstance!.content = "Your hard work is paying off. Keep going!";
                 } else if (ds < 0) {
                     modalRef.componentInstance!.title = "Level Down";
-                    modalRef.componentInstance!.content = "Take this as a learning step.<br>Refocus your efforts and you’ll be back on top in no time!";
+                    modalRef.componentInstance!.content = "Keep practicing to climb back up!";
                 }
             }
         }
 
-        this.pushIntoHistory(this.question);
+        this.pushIntoHistory(question);
 
         this.progressAndPerformanceService.setDailyProgress(
             this.progressAndPerformanceService.getToday(),
-            this.question.answeredAt - this.question.createdAt
+            question.answeredAt - question.createdAt
         );
 
         this.router.navigate([EnumScreens.Feedback]);

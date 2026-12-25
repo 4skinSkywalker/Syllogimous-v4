@@ -8,10 +8,6 @@
     width: 100%;
 }
 
-.battlefield.has-timer {
-    align-self: start;
-}
-
 .question-block {
     width: 100%;
     min-width: 0;

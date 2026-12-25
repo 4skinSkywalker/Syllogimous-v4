@@ -18,11 +18,17 @@
 }
 
 .correct .history-heading {
-    background-color: rgba(0, 150, 75, 0.16);
+    background-color: rgb(var(--primary-color));
+    color: rgb(var(--bg-color));
 }
 
 .incorrect .history-heading {
-    background-color: rgba(220, 40, 40, 0.16);
+    background-color: transparent;
+    border-left: 5px solid rgb(var(--primary-color));
+}
+
+.timeout .history-heading {
+    border-left: 5px dashed rgb(var(--primary-color));
 }
 
 .mode-title {
@@ -33,7 +39,7 @@
 }
 
 .history-result {
-    color: rgba(var(--primary-color), 0.7);
+    font-weight: 700;
 }
 
 .copy-paste {

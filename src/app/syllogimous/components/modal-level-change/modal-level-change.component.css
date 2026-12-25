@@ -1,0 +1,38 @@
+.level-change {
+    padding: 1.5rem;
+}
+
+.tier-transition {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    font-size: 1.15rem;
+}
+
+.level-message {
+    margin: 1rem 0;
+}
+
+.premises-summary {
+    margin: 1rem 0;
+}
+
+.premises-transition {
+    margin-top: 0.35rem;
+    font-size: 1.1rem;
+}
+
+.results-label {
+    margin-top: 1rem;
+}
+
+.premises-results {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.35rem;
+}

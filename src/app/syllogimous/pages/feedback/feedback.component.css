@@ -1,12 +1,11 @@
 .feedback-content {
     width: 100%;
-    align-self: start;
 }
 
 .feedback-wrap {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     gap: 0.5rem;
     margin-top: 1rem;
