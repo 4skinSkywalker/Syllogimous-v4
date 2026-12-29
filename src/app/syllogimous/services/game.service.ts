@@ -318,53 +318,58 @@ export class GameService {
         }
 
         const length = numOfPremises + 1;
-        const symbols = getRandomSymbols(settings, length);
         const question = new Question(type);
 
         do {
+            const symbols = getRandomSymbols(settings, length);
             const rnd = Math.floor(Math.random() * symbols.length);
             const first = symbols.splice(rnd, 1)
-            let prev = first;
-            let curr: string[] = [];
+            const nodes = [first];
+            const parents = [-1];
 
-            question.buckets = [[prev], []];
-            let prevBucket = 0;
+            question.buckets = [[first], []];
 
             question.premises = [];
 
             for (let i = 0; i < length - 1; i++) {
                 const rnd = Math.floor(Math.random() * symbols.length);
-                curr = symbols.splice(rnd, 1);
+                const curr = symbols.splice(rnd, 1);
+                const parentIndex = Math.floor(Math.random() * nodes.length);
+                const parent = nodes[parentIndex];
+                const parentBucket = question.buckets[0].includes(parent) ? 0 : 1;
 
                 const isSameAs = coinFlip();
                 const relation = getRelation(settings, type, isSameAs);
 
-                question.premises.push(`<span class="subject">${prev}</span> is ${relation} <span class="subject">${curr}</span>`);
+                question.premises.push(`<span class="subject">${parent}</span> is ${relation} <span class="subject">${curr}</span>`);
 
-                if (!isSameAs) {
-                    prevBucket = (prevBucket + 1) % 2;
-                }
-
-                question.buckets[prevBucket].push(curr);
-
-                prev = curr;
+                question.buckets[isSameAs ? parentBucket : 1 - parentBucket].push(curr);
+                nodes.push(curr);
+                parents.push(parentIndex);
             }
 
             // All same is useless, in that case repeat
             if (!question.buckets[0].length || !question.buckets[1].length) {
-                return this.createDistinction(numOfPremises);
+                continue;
             }
 
             createMetaRelationships(settings, question, length);
 
+            const pairs: [number, number][] = [];
+            for (let b = 1; b < nodes.length; b++) {
+                for (let a = 0; a < b; a++) {
+                    if (parents[b] !== a) pairs.push([a, b]);
+                }
+            }
+            const [a, b] = pairs[Math.floor(Math.random() * pairs.length)];
+            const sameBucket = question.buckets[0].includes(nodes[a]) === question.buckets[0].includes(nodes[b]);
+
             const isSameAs = coinFlip();
             const relation = getRelation(settings, type, isSameAs);
 
-            question.conclusion = `<span class="subject">${first}</span> is ${relation} <span class="subject">${curr}</span>`;
-            question.isValid = isSameAs
-                ? question.buckets[0].includes(curr)
-                : question.buckets[1].includes(curr);
-        } while (isPremiseLikeConclusion(question.premises, question.conclusion));
+            question.conclusion = `<span class="subject">${nodes[a]}</span> is ${relation} <span class="subject">${nodes[b]}</span>`;
+            question.isValid = isSameAs === sameBucket;
+        } while (!question.buckets[1].length);
 
         shuffle(question.premises);
 
