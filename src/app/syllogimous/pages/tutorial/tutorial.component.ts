@@ -14,7 +14,7 @@ export class TutorialComponent {
 
     constructor(
         public game: GameService,
-        public router: Router
+        public router: Router,
     ) {
         const navigation = this.router.getCurrentNavigation();
         this.showBack = navigation?.extras.state?.data?.showBack;
